@@ -19,4 +19,9 @@ public class EmployeeService {
         
         return employeeMapper.mapToDto(employee);
     }
+
+    public void deleteEmployee(Integer id) {
+        Employee employee = employeeRepository.findById(id).get();
+        employeeRepository.delete(employee);
+    }
 }
