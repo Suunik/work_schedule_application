@@ -8,6 +8,8 @@ import ee.taltech.iti0302.repository.Employee;
 import ee.taltech.iti0302.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
 
+import java.util.Map;
+
 @Service
 @RequiredArgsConstructor
 public class EmployeeService {
@@ -23,5 +25,28 @@ public class EmployeeService {
     public void deleteEmployee(Integer id) {
         Employee employee = employeeRepository.findById(id).get();
         employeeRepository.delete(employee);
+    }
+
+    public EmployeeResponseDto updateEmployee(Integer id, Map<String, Object> updates) {
+        Employee employee = employeeRepository.findById(id).get();
+
+        updates.forEach((key, value) -> {
+            switch (key) {
+                case "name":
+                    employee.setName((String) value);
+                    break;
+                case "organizationId":
+                    employee.setOrganizationId((Integer) value);
+                    break;
+                case "username":
+                    employee.setUsername((String) value);
+                    break;
+                case "password":
+                    employee.setPassword((String) value);
+                    break;
+            }
+        });
+        Employee updatedEmployee = employeeRepository.save(employee);
+        return employeeMapper.mapToDto(updatedEmployee);
     }
 }
