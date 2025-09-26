@@ -1,13 +1,13 @@
 package ee.taltech.iti0302.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import ee.taltech.iti0302.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
@@ -24,5 +24,18 @@ public class EmployeeController {
     @GetMapping("/getEmployee/{id}")
     public EmployeeResponseDto getEmployee(@PathVariable("id") Integer id) {
         return employeeService.getEmployee(id);
+    }
+
+    @DeleteMapping("/deleteEmployee/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteEmployee(@PathVariable("id") Integer id) {
+        employeeService.deleteEmployee(id);
+    }
+
+    @PatchMapping("/updateEmployee/{id}")
+    public ResponseEntity<EmployeeResponseDto> updateEmployee(@PathVariable("id") Integer id,
+                                                              @RequestBody Map<String, Object> updates) {
+        EmployeeResponseDto updatedEmployee = employeeService.updateEmployee(id, updates);
+        return ResponseEntity.ok(updatedEmployee);
     }
 }
