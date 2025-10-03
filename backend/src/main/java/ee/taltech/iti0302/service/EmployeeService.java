@@ -8,7 +8,9 @@ import ee.taltech.iti0302.repository.Employee;
 import ee.taltech.iti0302.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +27,19 @@ public class EmployeeService {
     public void deleteEmployee(Integer id) {
         Employee employee = employeeRepository.findById(id).get();
         employeeRepository.delete(employee);
+    }
+    
+    public List<EmployeeResponseDto> getEmployees() {
+        List<Employee> employees = employeeRepository.findAll();
+
+        return employees.stream()
+        .map(employee -> employeeMapper.mapToDto(employee))
+        .collect(Collectors.toList());
+    }
+
+    public boolean postEmployee(EmployeeResponseDto employee) {
+        employeeRepository.save(employeeMapper.toEntity(employee));
+        return true;
     }
 
     public EmployeeResponseDto updateEmployee(Integer id, Map<String, Object> updates) {
