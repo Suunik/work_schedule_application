@@ -7,8 +7,6 @@ import org.springframework.web.bind.annotation.*;
 import ee.taltech.iti0302.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 
-import java.util.Map;
-
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
@@ -34,8 +32,8 @@ public class EmployeeController {
 
     @PatchMapping("/updateEmployee/{id}")
     public ResponseEntity<EmployeeResponseDto> updateEmployee(@PathVariable("id") Integer id,
-                                                              @RequestBody Map<String, Object> updates) {
-        EmployeeResponseDto updatedEmployee = employeeService.updateEmployee(id, updates);
+                                                              @RequestBody EmployeeResponseDto employee) {
+        EmployeeResponseDto updatedEmployee = employeeService.updateEmployee(id, employee);
         return ResponseEntity.ok(updatedEmployee);
     }
 }
