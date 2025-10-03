@@ -28,40 +28,25 @@ public class EmployeeService {
         Employee employee = employeeRepository.findById(id).get();
         employeeRepository.delete(employee);
     }
-    
+
     public List<EmployeeResponseDto> getEmployees() {
         List<Employee> employees = employeeRepository.findAll();
 
         return employees.stream()
-        .map(employee -> employeeMapper.mapToDto(employee))
-        .collect(Collectors.toList());
+                .map(employee -> employeeMapper.mapToDto(employee))
+                .collect(Collectors.toList());
+    }
+
+    public EmployeeResponseDto updateEmployee(Integer id, EmployeeResponseDto updates) {
+        Employee employee = employeeRepository.findById(id).get();
+
+        employeeMapper.updateEntityFromDto(updates, employee);
+        Employee updated = employeeRepository.save(employee);
+        return employeeMapper.mapToDto(updated);
     }
 
     public boolean postEmployee(EmployeeResponseDto employee) {
         employeeRepository.save(employeeMapper.toEntity(employee));
         return true;
-    }
-
-    public EmployeeResponseDto updateEmployee(Integer id, Map<String, Object> updates) {
-        Employee employee = employeeRepository.findById(id).get();
-
-        updates.forEach((key, value) -> {
-            switch (key) {
-                case "name":
-                    employee.setName((String) value);
-                    break;
-                case "organizationId":
-                    employee.setOrganizationId((Integer) value);
-                    break;
-                case "username":
-                    employee.setUsername((String) value);
-                    break;
-                case "password":
-                    employee.setPassword((String) value);
-                    break;
-            }
-        });
-        Employee updatedEmployee = employeeRepository.save(employee);
-        return employeeMapper.mapToDto(updatedEmployee);
     }
 }

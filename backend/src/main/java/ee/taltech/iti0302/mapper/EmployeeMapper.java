@@ -1,13 +1,21 @@
 package ee.taltech.iti0302.mapper;
 
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.mapstruct.ReportingPolicy;
 
 import ee.taltech.iti0302.controller.EmployeeResponseDto;
 import ee.taltech.iti0302.repository.Employee;
 
-@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
+@Mapper(componentModel = "spring",
+unmappedTargetPolicy = ReportingPolicy.IGNORE,
+nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface EmployeeMapper {
     EmployeeResponseDto mapToDto(Employee employee);
     Employee toEntity(EmployeeResponseDto employee);
+
+    @Mapping(target = "id", ignore = true)
+    void updateEntityFromDto(EmployeeResponseDto dto, @MappingTarget Employee entity);
 }
