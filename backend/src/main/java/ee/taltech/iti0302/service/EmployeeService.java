@@ -7,10 +7,8 @@ import ee.taltech.iti0302.mapper.EmployeeMapper;
 import ee.taltech.iti0302.repository.Employee;
 import ee.taltech.iti0302.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 
 @Service
-@Slf4j
 @RequiredArgsConstructor
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
@@ -29,9 +27,7 @@ public class EmployeeService {
 
     public EmployeeResponseDto updateEmployee(Integer id, EmployeeResponseDto updates) {
         Employee employee = employeeRepository.findById(id).get();
-        log.info("employee " + employee);
-        log.info("updates " + updates);
-        
+
         employeeMapper.updateEntityFromDto(updates, employee);
         Employee updated = employeeRepository.save(employee);
         return employeeMapper.mapToDto(updated);
