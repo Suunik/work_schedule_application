@@ -1,8 +1,6 @@
 ## Running backend application
 
-Use `docker compose up` in the backend folder to start the backend container.
-
-This runs both the spring boot application and postgres database.
+Use `docker compose up` in the backend folder to start the backend container with spring boot application and postgres database.
 
 ## Running frontend application
 
