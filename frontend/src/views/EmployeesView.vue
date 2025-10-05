@@ -4,13 +4,13 @@ import apiClient from '@/services/api';
 
 const employees = ref([])
 
-const fetchBooks = async () => {
+const fetchEmployees = async () => {
     const response = await apiClient.get("/getEmployees")
     employees.value = response.data
 }
 
 onMounted(() => {
-    fetchBooks()
+    fetchEmployees()
 }) 
 
 </script>
