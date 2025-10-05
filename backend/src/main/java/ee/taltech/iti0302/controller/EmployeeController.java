@@ -35,6 +35,7 @@ public class EmployeeController {
     }
 
     @PostMapping("/postEmployee")
+    @ResponseStatus(HttpStatus.CREATED)
     public boolean postEmployee(@RequestBody EmployeeResponseDto request) {
         log.info("ID: " + request.getId() + "\n" +
         " Name: " + request.getName() + "\n" +
@@ -52,9 +53,8 @@ public class EmployeeController {
     }
 
     @PatchMapping("/updateEmployee/{id}")
-    public ResponseEntity<EmployeeResponseDto> updateEmployee(@PathVariable("id") Integer id,
+    public void updateEmployee(@PathVariable("id") Integer id,
                                                               @RequestBody EmployeeResponseDto employee) {
-        EmployeeResponseDto updatedEmployee = employeeService.updateEmployee(id, employee);
-        return ResponseEntity.ok(updatedEmployee);
+        employeeService.updateEmployee(id, employee);
     }
 }
