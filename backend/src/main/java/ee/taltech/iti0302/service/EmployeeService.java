@@ -32,17 +32,14 @@ public class EmployeeService {
     public List<EmployeeResponseDto> getEmployees() {
         List<Employee> employees = employeeRepository.findAll();
 
-        return employees.stream()
-                .map(employee -> employeeMapper.mapToDto(employee))
-                .collect(Collectors.toList());
+        return employeeMapper.mapToDto(employees);
     }
 
-    public EmployeeResponseDto updateEmployee(Integer id, EmployeeResponseDto updates) {
+    public void updateEmployee(Integer id, EmployeeResponseDto updates) {
         Employee employee = employeeRepository.findById(id).get();
 
         employeeMapper.updateEntityFromDto(updates, employee);
-        Employee updated = employeeRepository.save(employee);
-        return employeeMapper.mapToDto(updated);
+        employeeRepository.save(employee);
     }
 
     public boolean postEmployee(EmployeeResponseDto employee) {

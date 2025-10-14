@@ -9,12 +9,15 @@ import org.mapstruct.ReportingPolicy;
 import ee.taltech.iti0302.controller.EmployeeResponseDto;
 import ee.taltech.iti0302.repository.Employee;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring",
 unmappedTargetPolicy = ReportingPolicy.IGNORE,
 nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface EmployeeMapper {
     EmployeeResponseDto mapToDto(Employee employee);
     Employee toEntity(EmployeeResponseDto employee);
+    List<EmployeeResponseDto> mapToDto(List<Employee> employees);
 
     @Mapping(target = "id", ignore = true)
     void updateEntityFromDto(EmployeeResponseDto dto, @MappingTarget Employee entity);

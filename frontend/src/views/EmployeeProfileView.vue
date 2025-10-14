@@ -19,7 +19,7 @@ const message = ref('')
 
 const fetchEmployee = async () => {
   try {
-    const response = await apiClient.get(`/getEmployee/${employeeId}`)
+    const response = await apiClient.get(`/employees/${employeeId}`)
     form.value = { ...response.data }
     original.value = { ...response.data }
   } catch (error) {
@@ -31,7 +31,7 @@ const fetchEmployee = async () => {
 
 const updateEmployee = async () => {
   try {
-    await apiClient.patch(`/updateEmployee/${employeeId}`, form.value)
+    await apiClient.patch(`/employees/${employeeId}`, form.value)
     message.value = "Profile updated successfully!"
     original.value = { ...form.value }
   } catch (error) {

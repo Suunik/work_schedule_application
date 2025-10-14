@@ -12,29 +12,24 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/employees")
 @Slf4j
 @RequiredArgsConstructor
 public class EmployeeController {
 
     private final EmployeeService employeeService;
-    
-    @GetMapping("/hello")
-    public String helloWorld() {
-        return "Hello world";
-    }
 
-    @GetMapping("/getEmployee/{id}")
+    @GetMapping("/{id}")
     public EmployeeResponseDto getEmployee(@PathVariable("id") Integer id) {
         return employeeService.getEmployee(id);
     }
 
-    @GetMapping("/getEmployees")
+    @GetMapping
     public List<EmployeeResponseDto> getEmployees() {
         return employeeService.getEmployees();
     }
 
-    @PostMapping("/postEmployee")
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public boolean postEmployee(@RequestBody EmployeeResponseDto request) {
         log.info("ID: " + request.getId() + "\n" +
@@ -46,13 +41,14 @@ public class EmployeeController {
         return employeeService.postEmployee(request);
     }
 
-    @DeleteMapping("/deleteEmployee/{id}")
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteEmployee(@PathVariable("id") Integer id) {
         employeeService.deleteEmployee(id);
     }
 
-    @PatchMapping("/updateEmployee/{id}")
+    @PatchMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateEmployee(@PathVariable("id") Integer id,
                                                               @RequestBody EmployeeResponseDto employee) {
         employeeService.updateEmployee(id, employee);

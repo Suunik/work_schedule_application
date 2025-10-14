@@ -5,7 +5,7 @@ import apiClient from '@/services/api';
 const employees = ref([])
 
 const fetchEmployees = async () => {
-    const response = await apiClient.get("/getEmployees")
+    const response = await apiClient.get("/employees")
     employees.value = response.data
 }
 
