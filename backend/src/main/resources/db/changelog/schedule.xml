@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="2025-09-21 Schedule Table" author="Martin Parts">
+        <createTable tableName="schedule">
+            <column name="id" type="integer" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="start_time" type="timestamp"/>
+            <column name="end_time" type="timestamp"/>
+            <column name="organization_id" type="integer">
+                <constraints foreignKeyName="fk_schedule_organization"
+                             references="organization(id)"
+                             nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2025-09-21-insert-schedules" author="Martin Parts">
+        <insert tableName="schedule">
+            <column name="start_time" valueDate="2025-09-21T08:00:00"/>
+            <column name="end_time" valueDate="2025-09-21T16:00:00"/>
+            <column name="organization_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="schedule">
+            <column name="start_time" valueDate="2025-09-22T09:00:00"/>
+            <column name="end_time" valueDate="2025-09-22T17:00:00"/>
+            <column name="organization_id" valueNumeric="2"/>
+        </insert>
+
+        <insert tableName="schedule">
+            <column name="start_time" valueDate="2025-09-23T07:30:00"/>
+            <column name="end_time" valueDate="2025-09-23T15:30:00"/>
+            <column name="organization_id" valueNumeric="3"/>
+        </insert>
+
+        <insert tableName="schedule">
+            <column name="start_time" valueDate="2025-09-24T10:00:00"/>
+            <column name="end_time" valueDate="2025-09-24T18:00:00"/>
+            <column name="organization_id" valueNumeric="4"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

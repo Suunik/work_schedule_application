@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="2025-09-20 Organization Table" author="Martin Parts">
+        <createTable tableName="organization">
+            <column name="id" type="integer" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="text"/>
+            <column name="address" type="text"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2025-09-20-insert-organizations" author="Martin Parts">
+        <insert tableName="organization">
+            <column name="name" value="TechCorp Ltd"/>
+            <column name="address" value="123 Innovation Street, Tallinn"/>
+        </insert>
+
+        <insert tableName="organization">
+            <column name="name" value="BookWorld Inc"/>
+            <column name="address" value="45 Library Avenue, Tartu"/>
+        </insert>
+
+        <insert tableName="organization">
+            <column name="name" value="EcoFoods OÜ"/>
+            <column name="address" value="78 Green Market Road, Pärnu"/>
+        </insert>
+
+        <insert tableName="organization">
+            <column name="name" value="Nordic Logistics AS"/>
+            <column name="address" value="12 Harbor Way, Narva"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
