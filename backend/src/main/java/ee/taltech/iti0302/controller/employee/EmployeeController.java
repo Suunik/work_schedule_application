@@ -1,4 +1,4 @@
-package ee.taltech.iti0302.controller;
+package ee.taltech.iti0302.controller.employee;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

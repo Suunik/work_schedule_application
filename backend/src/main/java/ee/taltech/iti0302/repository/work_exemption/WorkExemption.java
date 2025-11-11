@@ -1,4 +1,6 @@
-package ee.taltech.iti0302.repository;
+package ee.taltech.iti0302.repository.work_exemption;
+
+import java.time.LocalTime;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,10 +13,11 @@ import lombok.ToString;
 @Entity
 @Getter @Setter
 @ToString
-public class Organization {
+public class WorkExemption {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    private String name;
-    private String address;
+    private Integer employeeId;
+    private LocalTime StartTime;
+    private LocalTime EndTime;
 }

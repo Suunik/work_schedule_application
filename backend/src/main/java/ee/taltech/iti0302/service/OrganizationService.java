@@ -4,10 +4,10 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import ee.taltech.iti0302.controller.OrganizationResponseDto;
+import ee.taltech.iti0302.controller.organization.OrganizationResponseDto;
 import ee.taltech.iti0302.mapper.OrganizationMapper;
-import ee.taltech.iti0302.repository.Organization;
-import ee.taltech.iti0302.repository.OrganizationRepository;
+import ee.taltech.iti0302.repository.organization.Organization;
+import ee.taltech.iti0302.repository.organization.OrganizationRepository;
 import lombok.RequiredArgsConstructor;
 
 @Service

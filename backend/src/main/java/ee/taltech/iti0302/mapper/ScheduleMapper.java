@@ -7,8 +7,8 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
 
-import ee.taltech.iti0302.controller.ScheduleResponseDto;
-import ee.taltech.iti0302.repository.Schedule;
+import ee.taltech.iti0302.controller.schedule.ScheduleResponseDto;
+import ee.taltech.iti0302.repository.schedule.Schedule;
 
 import org.mapstruct.NullValuePropertyMappingStrategy;
 
