@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="2025-09-22 Shift Table" author="Martin Parts">
+        <createTable tableName="shift">
+            <column name="id" type="integer" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="employee_id" type="integer">
+                <constraints foreignKeyName="fk_shift_employee"
+                             references="employee(id)"
+                             nullable="false"/>
+            </column>
+            <column name="schedule_id" type="integer">
+                <constraints foreignKeyName="fk_shift_schedule"
+                             references="schedule(id)"
+                             nullable="false"/>
+            </column>
+            <column name="start_time" type="timestamp"/>
+            <column name="end_time" type="timestamp"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2025-09-22-insert-shifts" author="Martin Parts">
+        <!-- Employee 1 shifts -->
+        <insert tableName="shift">
+            <column name="employee_id" valueNumeric="1"/>
+            <column name="schedule_id" valueNumeric="1"/>
+            <column name="start_time" valueDate="2025-09-21T08:00:00"/>
+            <column name="end_time" valueDate="2025-09-21T12:00:00"/>
+        </insert>
+
+        <insert tableName="shift">
+            <column name="employee_id" valueNumeric="1"/>
+            <column name="schedule_id" valueNumeric="1"/>
+            <column name="start_time" valueDate="2025-09-21T12:30:00"/>
+            <column name="end_time" valueDate="2025-09-21T16:30:00"/>
+        </insert>
+
+        <insert tableName="shift">
+            <column name="employee_id" valueNumeric="1"/>
+            <column name="schedule_id" valueNumeric="3"/>
+            <column name="start_time" valueDate="2025-09-23T07:30:00"/>
+            <column name="end_time" valueDate="2025-09-23T11:30:00"/>
+        </insert>
+
+        <!-- Employee 2 shifts -->
+        <insert tableName="shift">
+            <column name="employee_id" valueNumeric="2"/>
+            <column name="schedule_id" valueNumeric="2"/>
+            <column name="start_time" valueDate="2025-09-22T09:00:00"/>
+            <column name="end_time" valueDate="2025-09-22T13:00:00"/>
+        </insert>
+
+        <insert tableName="shift">
+            <column name="employee_id" valueNumeric="2"/>
+            <column name="schedule_id" valueNumeric="4"/>
+            <column name="start_time" valueDate="2025-09-24T10:00:00"/>
+            <column name="end_time" valueDate="2025-09-24T14:00:00"/>
+        </insert>
+
+        <insert tableName="shift">
+            <column name="employee_id" valueNumeric="2"/>
+            <column name="schedule_id" valueNumeric="4"/>
+            <column name="start_time" valueDate="2025-09-24T14:30:00"/>
+            <column name="end_time" valueDate="2025-09-24T18:00:00"/>
+        </insert>
+
+        <!-- Additional mixed shifts -->
+        <insert tableName="shift">
+            <column name="employee_id" valueNumeric="1"/>
+            <column name="schedule_id" valueNumeric="2"/>
+            <column name="start_time" valueDate="2025-09-22T13:00:00"/>
+            <column name="end_time" valueDate="2025-09-22T17:00:00"/>
+        </insert>
+
+        <insert tableName="shift">
+            <column name="employee_id" valueNumeric="2"/>
+            <column name="schedule_id" valueNumeric="3"/>
+            <column name="start_time" valueDate="2025-09-23T11:30:00"/>
+            <column name="end_time" valueDate="2025-09-23T15:30:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

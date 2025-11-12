@@ -13,8 +13,8 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class ScheduleService {
-    ScheduleRepository scheduleRepository;
-    ScheduleMapper scheduleMapper;
+    private final ScheduleRepository scheduleRepository;
+    private final ScheduleMapper scheduleMapper;
     
     public List<ScheduleResponseDto> getSchedulesFromOrganization(Integer organizationId) {
         List<Schedule> schedules = scheduleRepository.findByOrganizationId(organizationId);

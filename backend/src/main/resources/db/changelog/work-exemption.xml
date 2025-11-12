@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="2025-09-23 Work Exemption Table" author="Martin Parts">
+        <createTable tableName="work_exemption">
+            <column name="id" type="integer" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="employee_id" type="integer">
+                <constraints foreignKeyName="fk_exemption_employee"
+                             references="employee(id)"
+                             nullable="false"/>
+            </column>
+            <column name="start_time" type="timestamp"/>
+            <column name="end_time" type="timestamp"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2025-09-23-insert-work-exemptions" author="Martin Parts">
+        <insert tableName="work_exemption">
+            <column name="employee_id" valueNumeric="1"/>
+            <column name="start_time" valueDate="2025-09-25T09:00:00"/>
+            <column name="end_time" valueDate="2025-09-25T12:00:00"/>
+        </insert>
+
+        <insert tableName="work_exemption">
+            <column name="employee_id" valueNumeric="2"/>
+            <column name="start_time" valueDate="2025-09-26T10:00:00"/>
+            <column name="end_time" valueDate="2025-09-26T14:00:00"/>
+        </insert>
+
+        <insert tableName="work_exemption">
+            <column name="employee_id" valueNumeric="1"/>
+            <column name="start_time" valueDate="2025-09-28T08:00:00"/>
+            <column name="end_time" valueDate="2025-09-28T17:00:00"/>
+        </insert>
+
+        <insert tableName="work_exemption">
+            <column name="employee_id" valueNumeric="2"/>
+            <column name="start_time" valueDate="2025-09-30T09:30:00"/>
+            <column name="end_time" valueDate="2025-09-30T11:30:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
