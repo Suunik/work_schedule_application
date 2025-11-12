@@ -1,4 +1,4 @@
-package ee.taltech.iti0302.repository;
+package ee.taltech.iti0302.repository.employee;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

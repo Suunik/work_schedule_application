@@ -4,10 +4,10 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import ee.taltech.iti0302.controller.ScheduleResponseDto;
+import ee.taltech.iti0302.controller.schedule.ScheduleResponseDto;
 import ee.taltech.iti0302.mapper.ScheduleMapper;
-import ee.taltech.iti0302.repository.Schedule;
-import ee.taltech.iti0302.repository.ScheduleRepository;
+import ee.taltech.iti0302.repository.schedule.Schedule;
+import ee.taltech.iti0302.repository.schedule.ScheduleRepository;
 import lombok.RequiredArgsConstructor;
 
 @Service

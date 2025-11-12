@@ -8,8 +8,8 @@ import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.mapstruct.ReportingPolicy;
 
-import ee.taltech.iti0302.controller.OrganizationResponseDto;
-import ee.taltech.iti0302.repository.Organization;
+import ee.taltech.iti0302.controller.organization.OrganizationResponseDto;
+import ee.taltech.iti0302.repository.organization.Organization;
 
 @Mapper(componentModel = "spring", 
 unmappedTargetPolicy = ReportingPolicy.IGNORE,

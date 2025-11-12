@@ -2,10 +2,10 @@ package ee.taltech.iti0302.service;
 
 import org.springframework.stereotype.Service;
 
-import ee.taltech.iti0302.controller.EmployeeResponseDto;
+import ee.taltech.iti0302.controller.employee.EmployeeResponseDto;
 import ee.taltech.iti0302.mapper.EmployeeMapper;
-import ee.taltech.iti0302.repository.Employee;
-import ee.taltech.iti0302.repository.EmployeeRepository;
+import ee.taltech.iti0302.repository.employee.Employee;
+import ee.taltech.iti0302.repository.employee.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;

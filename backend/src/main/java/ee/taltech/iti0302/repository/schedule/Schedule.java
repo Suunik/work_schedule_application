@@ -1,4 +1,6 @@
-package ee.taltech.iti0302.repository;
+package ee.taltech.iti0302.repository.schedule;
+
+import java.time.LocalTime;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,12 +13,11 @@ import lombok.ToString;
 @Entity
 @Getter @Setter
 @ToString
-public class Employee {
+public class Schedule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    private String name;
+    private LocalTime startTime;
+    private LocalTime endTime;
     private Integer organizationId;
-    private String username;
-    private String password;
 }
