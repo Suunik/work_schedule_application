@@ -4,8 +4,8 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
-    <include file="db/changelog/employee.xml"/>
     <include file="db/changelog/organization.xml"/>
+    <include file="db/changelog/employee.xml"/>
     <include file="db/changelog/schedule.xml"/>
     <include file="db/changelog/shift.xml"/>
     <include file="db/changelog/work-exemption.xml"/>
