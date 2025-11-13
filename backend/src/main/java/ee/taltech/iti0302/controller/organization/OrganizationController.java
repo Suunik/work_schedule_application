@@ -47,13 +47,13 @@ public class OrganizationController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteEmployee(@PathVariable("id") Integer id) {
+    public void deleteOrganization(@PathVariable("id") Integer id) {
         organizationService.deleteOrganization(id);
     }
 
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void updateEmployee(@PathVariable("id") Integer id,
+    public void updateOrganization(@PathVariable("id") Integer id,
                                                               @RequestBody OrganizationResponseDto organization) {
         organizationService.updateOrganization(id, organization);
     }
