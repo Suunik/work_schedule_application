@@ -31,4 +31,12 @@
             <column name="password" value="securepass"/>
         </insert>
     </changeSet>
+    <changeSet id="2025-11-12-add-fk-employee-organization" author="Oliver Lapp">
+        <addForeignKeyConstraint
+                baseTableName="employee"
+                baseColumnNames="organization_id"
+                referencedTableName="organization"
+                referencedColumnNames="id"
+                constraintName="fk_employee_organization"/>
+    </changeSet>
 </databaseChangeLog>
