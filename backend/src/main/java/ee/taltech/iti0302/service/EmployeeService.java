@@ -19,7 +19,6 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -54,7 +53,8 @@ public class EmployeeService {
     }
 
     public EmployeeResponseDto getEmployeeByUsername(String username) {
-        Optional<Employee> employee = employeeRepository.findByUsername(username);
+        Employee employee = employeeRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("Employee not found: " + username));
         return employeeMapper.mapToDto(employee);
     }
 

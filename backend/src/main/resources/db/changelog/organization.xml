@@ -41,10 +41,5 @@
             <column name="password" type="text"/>
         </addColumn>
     </changeSet>
-    <changeSet id="2025-11-13-add-organization-role" author="Oliver Lapp">
-        <addColumn tableName="organization">
-            <column name="role" type="text" defaultValue="ORGANIZATION"/>
-        </addColumn>
-    </changeSet>
 
 </databaseChangeLog>

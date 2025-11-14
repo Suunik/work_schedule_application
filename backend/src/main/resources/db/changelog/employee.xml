@@ -39,9 +39,4 @@
                 referencedColumnNames="id"
                 constraintName="fk_employee_organization"/>
     </changeSet>
-    <changeSet id="2025-11-13-add-employee-role" author="Oliver Lapp">
-        <addColumn tableName="employee">
-            <column name="role" type="text" defaultValue="EMPLOYEE"/>
-        </addColumn>
-    </changeSet>
 </databaseChangeLog>

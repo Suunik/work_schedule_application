@@ -19,5 +19,4 @@ public class Employee {
     private Integer organizationId;
     private String username;
     private String password;
-    private String role = "EMPLOYEE";
 }

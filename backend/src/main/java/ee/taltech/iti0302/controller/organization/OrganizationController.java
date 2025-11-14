@@ -64,4 +64,10 @@ public class OrganizationController {
     public LoginResponse login(@RequestBody OrganizationLoginRequest request) {
         return organizationService.login(request);
     }
+
+    @GetMapping("/organizations/me")
+    public OrganizationResponseDto getCurrentOrganization(Authentication authentication) {
+        String name = authentication.getName();
+        return organizationService.getOrganizationByName(name);
+    }
 }
