@@ -1,7 +1,15 @@
 package ee.taltech.iti0302.service;
 
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
+import ee.taltech.iti0302.config.LoginResponse;
+import ee.taltech.iti0302.controller.organization.CreateOrganizationRequest;
+import ee.taltech.iti0302.controller.organization.OrganizationLoginRequest;
+import io.jsonwebtoken.Jwts;
+import org.springframework.context.ApplicationContextException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import ee.taltech.iti0302.controller.organization.OrganizationResponseDto;
@@ -9,6 +17,9 @@ import ee.taltech.iti0302.mapper.OrganizationMapper;
 import ee.taltech.iti0302.repository.organization.Organization;
 import ee.taltech.iti0302.repository.organization.OrganizationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.crypto.SecretKey;
 
 @Service
 @RequiredArgsConstructor
@@ -16,6 +27,8 @@ public class OrganizationService {
     
     private final OrganizationRepository organizationRepository;
     private final OrganizationMapper organizationMapper;
+    private final PasswordEncoder passwordEncoder;
+    private final SecretKey key;
 
     public OrganizationResponseDto getOrganization(Integer id) {
         Organization organization = organizationRepository.findById(id).get();
@@ -29,8 +42,11 @@ public class OrganizationService {
         return organizationMapper.mapToDto(organizations);
     }
 
-    public boolean postOrganization(OrganizationResponseDto request) {
-        organizationRepository.save(organizationMapper.toEntity(request));
+    @Transactional
+    public boolean createOrganization(CreateOrganizationRequest request) {
+        Organization organization = organizationMapper.toEntity(request);
+        organization.setPassword(passwordEncoder.encode(organization.getPassword()));
+        organizationRepository.save(organization);
 
         return true;
     }
@@ -46,6 +62,36 @@ public class OrganizationService {
         organizationMapper.updateEntityFromDto(updates, organization);
 
         organizationRepository.save(organization);
+    }
+
+    public LoginResponse login(OrganizationLoginRequest request) {
+        Organization organization = organizationRepository.findByName(request.getName())
+                .orElseThrow(() -> new RuntimeException("Wrong name or password"));
+
+        if (!passwordEncoder.matches(request.getPassword(), organization.getPassword())) {
+            throw new ApplicationContextException("Wrong name or password");
+        }
+
+        String token = generateToken(organization);
+        return new LoginResponse(token);
+    }
+
+    private String generateToken(Organization organization) {
+        return Jwts.builder()
+                .subject(organization.getName())
+                .claims(Map.of(
+                        "organizationId", organization.getId())
+                )
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
+                .signWith(key)
+                .compact();
+    }
+
+    public OrganizationResponseDto getOrganizationByName(String name) {
+        Organization organization = organizationRepository.findByName(name)
+                .orElseThrow(() -> new RuntimeException("Organization not found: " + name));
+        return organizationMapper.mapToDto(organization);
     }
     
 }

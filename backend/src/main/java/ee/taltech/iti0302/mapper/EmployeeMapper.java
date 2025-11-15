@@ -1,5 +1,6 @@
 package ee.taltech.iti0302.mapper;
 
+import ee.taltech.iti0302.controller.employee.CreateEmployeeRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -19,6 +20,7 @@ public interface EmployeeMapper {
     EmployeeResponseDto mapToDto(Employee employee);
     Employee toEntity(EmployeeResponseDto employee);
     List<EmployeeResponseDto> mapToDto(List<Employee> employees);
+    Employee toEntity(CreateEmployeeRequest request);
 
     @Mapping(target = "id", ignore = true)
     void updateEntityFromDto(EmployeeResponseDto dto, @MappingTarget Employee entity);

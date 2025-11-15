@@ -2,7 +2,10 @@ package ee.taltech.iti0302.controller.organization;
 
 import java.util.List;
 
+import ee.taltech.iti0302.config.LoginResponse;
+import ee.taltech.iti0302.controller.employee.EmployeeResponseDto;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -18,43 +21,53 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @RestController
-@RequestMapping("/api/organizations")
+@RequestMapping("/api")
 @Slf4j
 @RequiredArgsConstructor
 public class OrganizationController {
 
     private final OrganizationService organizationService;
 
-    @GetMapping("/{id}")
+    @GetMapping("/organizations/{id}")
     public OrganizationResponseDto getOrganization(@PathVariable("id") Integer id) {
         return organizationService.getOrganization(id);
     }
 
-    @GetMapping
+    @GetMapping("/organizations")
     public List<OrganizationResponseDto> getOrganizations() {
         return organizationService.getOrganizations();
     }
 
-    @PostMapping
+    @PostMapping("/public/organizations")
     @ResponseStatus(HttpStatus.CREATED)
-    public boolean postOrganization(@RequestBody OrganizationResponseDto request) {
-        log.info("ID: " + request.getId() + "\n" +
-        " Name: " + request.getName() + "\n" +
+    public boolean postOrganization(@RequestBody CreateOrganizationRequest request) {
+        log.info(" Name: " + request.getName() + "\n" +
         " Address: " + request.getAddress() + "\n");
 
-        return organizationService.postOrganization(request);
+        return organizationService.createOrganization(request);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/organizations/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteOrganization(@PathVariable("id") Integer id) {
         organizationService.deleteOrganization(id);
     }
 
-    @PatchMapping("/{id}")
+    @PatchMapping("/organizations/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateOrganization(@PathVariable("id") Integer id,
                                                               @RequestBody OrganizationResponseDto organization) {
         organizationService.updateOrganization(id, organization);
+    }
+
+    @PostMapping("/public/organizations/login")
+    public LoginResponse login(@RequestBody OrganizationLoginRequest request) {
+        return organizationService.login(request);
+    }
+
+    @GetMapping("/organizations/me")
+    public OrganizationResponseDto getCurrentOrganization(Authentication authentication) {
+        String name = authentication.getName();
+        return organizationService.getOrganizationByName(name);
     }
 }
