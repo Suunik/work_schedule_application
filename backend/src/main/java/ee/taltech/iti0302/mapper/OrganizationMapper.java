@@ -3,10 +3,7 @@ package ee.taltech.iti0302.mapper;
 import java.util.List;
 import java.util.Optional;
 
-import ee.taltech.iti0302.controller.employee.CreateEmployeeRequest;
-import ee.taltech.iti0302.controller.employee.EmployeeResponseDto;
 import ee.taltech.iti0302.controller.organization.CreateOrganizationRequest;
-import ee.taltech.iti0302.repository.employee.Employee;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
