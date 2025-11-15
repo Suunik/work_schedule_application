@@ -3,7 +3,6 @@ package ee.taltech.iti0302.controller.organization;
 import java.util.List;
 
 import ee.taltech.iti0302.config.LoginResponse;
-import ee.taltech.iti0302.controller.employee.EmployeeResponseDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
