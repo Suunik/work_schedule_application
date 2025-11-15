@@ -2,12 +2,18 @@ package ee.taltech.iti0302.controller.work_exemption;
 
 import java.time.LocalTime;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
+@Schema(description = "Data Transfer Object for work exemption information")
 public class WorkExemptionResponseDto {
+    @Schema(description = "Id of the work exemption", example = "1")
     private Integer id;
+    @Schema(description = "Id of the employee that work exemption belongs to", example = "1")
     private Integer employeeId;
-    private LocalTime StartTime;
-    private LocalTime EndTime;
+    @Schema(description = "Start time of the work exemption", example = "09:00:00")
+    private LocalTime startTime;
+    @Schema(description = "End time of the work exemption", example = "12:00:00")
+    private LocalTime endTime;
 }

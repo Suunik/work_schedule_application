@@ -16,6 +16,9 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import ee.taltech.iti0302.service.OrganizationService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -23,20 +26,34 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/api/organizations")
 @Slf4j
 @RequiredArgsConstructor
+@Tag(name = "Organizations", description = "Organization management APIs")
 public class OrganizationController {
 
     private final OrganizationService organizationService;
 
+    @Operation(
+    summary = "Get an organization with the ID from the system.",
+    description = "Returns the organization with the given ID if it exists."
+    )
     @GetMapping("/{id}")
     public OrganizationResponseDto getOrganization(@PathVariable("id") Integer id) {
         return organizationService.getOrganization(id);
     }
 
-    @GetMapping()
+    @Operation(
+    summary = "Get a list of organizations from the system.",
+    description = "Returns every organization that exist in the system."
+    )
+    @GetMapping
     public List<OrganizationResponseDto> getOrganizations() {
         return organizationService.getOrganizations();
     }
 
+    @Operation(
+    summary = "Register a organization into the system.",
+    description = "Organization is registered into the system and is able to log in."
+    )
+    @ApiResponse(responseCode = "201", description = "Organization created successfully")
     @PostMapping("/public")
     @ResponseStatus(HttpStatus.CREATED)
     public boolean postOrganization(@RequestBody CreateOrganizationRequest request) {
@@ -46,12 +63,22 @@ public class OrganizationController {
         return organizationService.createOrganization(request);
     }
 
+    @Operation(
+    summary = "Delete organization from the system.",
+    description = "Organization is deleted from the system and is no longer able to log in."
+    )
+    @ApiResponse(responseCode = "204", description = "Organization deleted successfully")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteOrganization(@PathVariable("id") Integer id) {
         organizationService.deleteOrganization(id);
     }
 
+    @Operation(
+    summary = "Update organization data in the system.",
+    description = "Organization data is update in the system."
+    )
+    @ApiResponse(responseCode = "204", description = "Organization updated successully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateOrganization(@PathVariable("id") Integer id,
@@ -59,11 +86,19 @@ public class OrganizationController {
         organizationService.updateOrganization(id, organization);
     }
 
+    @Operation(
+    summary = "Log in the organization.",
+    description = "Log in the organization and return the JWT."
+    )
     @PostMapping("/public/login")
     public LoginResponse login(@RequestBody OrganizationLoginRequest request) {
         return organizationService.login(request);
     }
 
+    @Operation(
+    summary = "Get logged in organizations data.",
+    description = "Return the logged in organization data."
+    )
     @GetMapping("/me")
     public OrganizationResponseDto getCurrentOrganization(Authentication authentication) {
         String name = authentication.getName();
