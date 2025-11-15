@@ -12,24 +12,24 @@ import lombok.extern.slf4j.Slf4j;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/employees")
 @Slf4j
 @RequiredArgsConstructor
 public class EmployeeController {
 
     private final EmployeeService employeeService;
 
-    @GetMapping("/employees/{id}")
+    @GetMapping("/{id}")
     public EmployeeResponseDto getEmployee(@PathVariable("id") Integer id) {
         return employeeService.getEmployee(id);
     }
 
-    @GetMapping("/employees")
+    @GetMapping()
     public List<EmployeeResponseDto> getEmployees() {
         return employeeService.getEmployees();
     }
 
-    @PostMapping("/public/employees")
+    @PostMapping("/public")
     @ResponseStatus(HttpStatus.CREATED)
     public void createEmployee(@RequestBody CreateEmployeeRequest request) {
         log.info(" Name: " + request.getName() + "\n" +
@@ -39,26 +39,26 @@ public class EmployeeController {
         employeeService.createEmployee(request);
     }
 
-    @DeleteMapping("/employees/{id}")
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteEmployee(@PathVariable("id") Integer id) {
         employeeService.deleteEmployee(id);
     }
 
-    @PatchMapping("/employees/{id}")
+    @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateEmployee(@PathVariable("id") Integer id,
                                                               @RequestBody EmployeeResponseDto employee) {
         employeeService.updateEmployee(id, employee);
     }
 
-    @GetMapping("/employees/me")
+    @GetMapping("/me")
     public EmployeeResponseDto getCurrentEmployee(Authentication authentication) {
         String username = authentication.getName();
         return employeeService.getEmployeeByUsername(username);
     }
 
-    @PostMapping("/public/employees/login")
+    @PostMapping("/public/login")
     public LoginResponse login(@RequestBody EmployeeLoginRequest request) {
         return employeeService.login(request);
     }
