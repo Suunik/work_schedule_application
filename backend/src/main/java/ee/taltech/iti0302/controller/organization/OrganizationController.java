@@ -21,24 +21,24 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/organizations")
 @Slf4j
 @RequiredArgsConstructor
 public class OrganizationController {
 
     private final OrganizationService organizationService;
 
-    @GetMapping("/organizations/{id}")
+    @GetMapping("/{id}")
     public OrganizationResponseDto getOrganization(@PathVariable("id") Integer id) {
         return organizationService.getOrganization(id);
     }
 
-    @GetMapping("/organizations")
+    @GetMapping()
     public List<OrganizationResponseDto> getOrganizations() {
         return organizationService.getOrganizations();
     }
 
-    @PostMapping("/public/organizations")
+    @PostMapping("/public")
     @ResponseStatus(HttpStatus.CREATED)
     public boolean postOrganization(@RequestBody CreateOrganizationRequest request) {
         log.info(" Name: " + request.getName() + "\n" +
@@ -47,25 +47,25 @@ public class OrganizationController {
         return organizationService.createOrganization(request);
     }
 
-    @DeleteMapping("/organizations/{id}")
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteOrganization(@PathVariable("id") Integer id) {
         organizationService.deleteOrganization(id);
     }
 
-    @PatchMapping("/organizations/{id}")
+    @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateOrganization(@PathVariable("id") Integer id,
                                                               @RequestBody OrganizationResponseDto organization) {
         organizationService.updateOrganization(id, organization);
     }
 
-    @PostMapping("/public/organizations/login")
+    @PostMapping("/public/login")
     public LoginResponse login(@RequestBody OrganizationLoginRequest request) {
         return organizationService.login(request);
     }
 
-    @GetMapping("/organizations/me")
+    @GetMapping("/me")
     public OrganizationResponseDto getCurrentOrganization(Authentication authentication) {
         String name = authentication.getName();
         return organizationService.getOrganizationByName(name);
