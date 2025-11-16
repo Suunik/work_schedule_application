@@ -30,15 +30,8 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
-                                HttpServletResponse response,
-                                FilterChain filterChain) throws ServletException, IOException {
-        String path = request.getServletPath();
-
-        if (path.startsWith("/api/employees/public")) {
-            filterChain.doFilter(request, response);
-            return;
-        }
-
+                                    HttpServletResponse response,
+                                    FilterChain filterChain) throws ServletException, IOException {
         try {
             Optional<String> token = getToken(request);
             if (token.isPresent()) {
@@ -49,7 +42,6 @@ public class JwtRequestFilter extends OncePerRequestFilter {
         } catch (JwtException e) {
             log.warn("Invalid JWT token: {}", e.getMessage());
         }
-
         filterChain.doFilter(request, response);
     }
 
