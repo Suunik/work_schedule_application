@@ -69,7 +69,7 @@ public class ShiftController {
     summary = "Update shift data in the system.",
     description = "Shifts data is updated in the system."
     )
-    @ApiResponse(responseCode = "204", description = "Shift updated successully")
+    @ApiResponse(responseCode = "204", description = "Shift updated successfully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateShift(@PathVariable("id") Integer id, @RequestBody ShiftResponseDto shift) {

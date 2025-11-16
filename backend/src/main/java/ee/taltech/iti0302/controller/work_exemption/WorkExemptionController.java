@@ -68,7 +68,7 @@ public class WorkExemptionController {
     summary = "Update work exemption data in the system.",
     description = "Work exemption data is updated in the system."
     )
-    @ApiResponse(responseCode = "204", description = "Work exemption updated successully")
+    @ApiResponse(responseCode = "204", description = "Work exemption updated successfully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateWorkExemption(@PathVariable("id") Integer id,

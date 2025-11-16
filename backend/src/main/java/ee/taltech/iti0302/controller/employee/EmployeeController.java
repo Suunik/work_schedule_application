@@ -71,7 +71,7 @@ public class EmployeeController {
     summary = "Update employee data in the system.",
     description = "Employees data is updated in the system."
     )
-    @ApiResponse(responseCode = "204", description = "Employee updated successully")
+    @ApiResponse(responseCode = "204", description = "Employee updated successfully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateEmployee(@PathVariable("id") Integer id,

@@ -78,7 +78,7 @@ public class OrganizationController {
     summary = "Update organization data in the system.",
     description = "Organization data is update in the system."
     )
-    @ApiResponse(responseCode = "204", description = "Organization updated successully")
+    @ApiResponse(responseCode = "204", description = "Organization updated successfully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateOrganization(@PathVariable("id") Integer id,

@@ -62,7 +62,7 @@ public class ScheduleController {
     summary = "Update schedules data in the system.",
     description = "Schedules data is updated in the system."
     )
-    @ApiResponse(responseCode = "204", description = "Schedule updated successully")
+    @ApiResponse(responseCode = "204", description = "Schedule updated successfully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateSchedule(@PathVariable("id") Integer id, @RequestBody ScheduleResponseDto schedule) {
