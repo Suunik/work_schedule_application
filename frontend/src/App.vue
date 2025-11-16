@@ -1,6 +1,9 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
+import {ref} from "vue";
+
+const token = ref(localStorage.getItem("user-token"))
 </script>
 
 <template>
@@ -12,9 +15,10 @@ import HelloWorld from './components/HelloWorld.vue'
 
       <nav>
         <RouterLink to="/">Home</RouterLink>
+        <RouterLink v-if="!token" to="/login">Login</RouterLink>
         <RouterLink to="/about">About</RouterLink>
-        <RouterLink to="/employees">Employees</RouterLink>
-        <RouterLink to="/profile">Profile</RouterLink>
+        <RouterLink v-if="token" to="/employees">Employees</RouterLink>
+        <RouterLink v-if="token" to="/profile">Profile</RouterLink>
       </nav>
     </div>
   </header>

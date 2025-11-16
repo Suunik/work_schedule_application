@@ -1,10 +1,8 @@
 <script setup>
 import { ref, onMounted} from "vue"
-import { useRoute} from "vue-router";
 import apiClient from "@/services/api";
-
-const route = useRoute()
-const employeeId = route.params.id
+import { jwtDecode } from "jwt-decode";
+import router from "@/router/index.js";
 
 const form = ref({
   name: '',
@@ -17,9 +15,14 @@ const original = ref({})
 const loading = ref(true)
 const message = ref('')
 
+const token = localStorage.getItem("user-token")
+
+const decoded = jwtDecode(token)
+const employeeId = decoded["userId"]
+
 const fetchEmployee = async () => {
   try {
-    const response = await apiClient.get(`/employees/${employeeId}`)
+    const response = await apiClient.get(`/employees/me`)
     form.value = { ...response.data }
     original.value = { ...response.data }
   } catch (error) {
@@ -42,6 +45,10 @@ const updateEmployee = async () => {
 const resetForm = () => {
   form.value = { ...original.value }
   message.value = ''
+}
+const logOut = () => {
+  localStorage.removeItem("user-token")
+  window.location.reload()
 }
 
 onMounted(() => {
@@ -68,7 +75,7 @@ onMounted(() => {
 
       <div>
         <label>Password</label>
-        <input v-model="form.password" type="text" />
+        <input type="password" v-model="form.password" />
       </div>
 
       <div>
@@ -79,6 +86,9 @@ onMounted(() => {
       <div>
         <button type="button" @click="resetForm">Reset</button>
         <button type="submit">Save changes</button>
+      </div>
+      <div>
+        <button type="button" @click="logOut">Log out</button>
       </div>
 
       <p v-if="message">{{ message }}</p>

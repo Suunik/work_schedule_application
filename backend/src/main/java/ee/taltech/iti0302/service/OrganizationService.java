@@ -51,6 +51,10 @@ public class OrganizationService {
         return true;
     }
 
+    public boolean existsOrganizationByName(String name) {
+        return organizationRepository.findByName(name).isPresent();
+    }
+
     public void deleteOrganization(Integer id) {
         Organization organization = organizationRepository.findById(id).get();
 

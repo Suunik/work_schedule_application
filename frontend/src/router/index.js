@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import EmployeesView from '@/views/EmployeesView.vue'
 import EmployeeProfileView from "@/views/EmployeeProfileView.vue";
+import LoginView from "@/views/LoginView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -25,7 +26,12 @@ const router = createRouter({
       component: EmployeesView
     },
     {
-      path: '/profile/:id',
+      path: '/login',
+      name: 'login',
+      component: LoginView
+    },
+    {
+      path: '/profile',
       name: 'profile',
       component: EmployeeProfileView
     }
