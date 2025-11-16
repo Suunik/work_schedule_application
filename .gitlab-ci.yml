@@ -11,6 +11,7 @@ build:
   stage: build
   image: gradle:jdk21
   script:
+    - cd backend
     - chmod +x ./gradlew
     - ./gradlew clean build
   artifacts:
