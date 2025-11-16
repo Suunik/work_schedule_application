@@ -32,7 +32,7 @@ public class EmployeeController {
         return employeeService.getEmployee(id);
     }
 
-    @GetMapping("/tere")
+    @GetMapping("/public/tere")
     public String tereReturner() {
         return "tere";
     }
