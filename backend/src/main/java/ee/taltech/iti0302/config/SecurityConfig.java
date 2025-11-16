@@ -21,7 +21,7 @@ public class SecurityConfig {
                 .sessionManagement(sessionManagement ->
                         sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/employees/public/**").permitAll()
+                        .requestMatchers("/api/*/public/**").permitAll()
                         .requestMatchers(
                         "/swagger-ui/**",    // all JS/CSS/initializer files
                         "/v3/api-docs/**",   // OpenAPI JSON
