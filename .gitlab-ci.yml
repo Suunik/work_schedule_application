@@ -16,7 +16,7 @@ build:
     - ./gradlew clean build
   artifacts:
     paths:
-      - build/libs/*.jar
+      - backend/build/libs/*.jar
 
 dockerize:
   stage: dockerize
