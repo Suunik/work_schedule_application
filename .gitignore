@@ -37,3 +37,5 @@ out/
 .vscode/
 
 backend/postgres-data
+backend/.env
+backend/src/main/resources/application-local.properties

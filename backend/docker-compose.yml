@@ -2,9 +2,9 @@ services:
   postgres:
     image: postgres:14.1
     environment:
-      POSTGRES_DB: mydb
-      POSTGRES_USER: tudeng
-      POSTGRES_PASSWORD: djuud
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
@@ -20,8 +20,9 @@ services:
     depends_on: 
       - postgres
     environment:
+      SPRING_PROFILES_ACTIVE: local
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/postgres
-      SPRING_DATASOURCE_USERNAME: tudeng
-      SPRING_DATASOURCE_PASSWORD: djuud
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
     ports:
       - "8080:8080"
