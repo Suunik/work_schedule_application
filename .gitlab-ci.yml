@@ -49,6 +49,6 @@ deploy:
     - |
       ssh -o StrictHostKeyChecking=no ubuntu@193.40.157.197 "
         cd /opt/calendar-backend &&
-        sudo docker compose down &&
-        sudo docker compose up -d
+        sudo docker-compose down &&
+        sudo docker-compose up -d
       "
