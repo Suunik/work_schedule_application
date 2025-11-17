@@ -32,12 +32,6 @@ public class EmployeeController {
         return employeeService.getEmployee(id);
     }
 
-    @GetMapping("/public/tere")
-    public String tereReturner() {
-        return "tere";
-    }
-    
-
     @Operation(
     summary = "Get a list of employees from the system.",
     description = "Returns every employee that exist in the system."
