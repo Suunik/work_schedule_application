@@ -36,6 +36,7 @@ public class EmployeeController {
     public String tereReturner() {
         return "tere";
     }
+    
 
     @Operation(
     summary = "Get a list of employees from the system.",
