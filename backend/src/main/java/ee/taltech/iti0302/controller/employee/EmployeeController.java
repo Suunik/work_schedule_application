@@ -1,6 +1,7 @@
 package ee.taltech.iti0302.controller.employee;
 
 import ee.taltech.iti0302.config.LoginResponse;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -48,7 +49,11 @@ public class EmployeeController {
     @ApiResponse(responseCode = "201", description = "Employee created successfully")
     @PostMapping("/public")
     @ResponseStatus(HttpStatus.CREATED)
-    public void createEmployee(@RequestBody CreateEmployeeRequest request) {
+    public void createEmployee(@Valid @RequestBody CreateEmployeeRequest request) {
+        if (employeeService.existsEmployeeByUsername(request.getUsername())) {
+            throw new IllegalArgumentException("Username is already in use");
+        }
+
         log.info(" Name: " + request.getName() + "\n" +
                 " Username: " + request.getUsername() + "\n" +
                 " Password: " + request.getPassword());

@@ -3,6 +3,7 @@ package ee.taltech.iti0302.controller.organization;
 import java.util.List;
 
 import ee.taltech.iti0302.config.LoginResponse;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -56,7 +57,10 @@ public class OrganizationController {
     @ApiResponse(responseCode = "201", description = "Organization created successfully")
     @PostMapping("/public")
     @ResponseStatus(HttpStatus.CREATED)
-    public boolean postOrganization(@RequestBody CreateOrganizationRequest request) {
+    public boolean postOrganization(@Valid @RequestBody CreateOrganizationRequest request) {
+        if (organizationService.existsOrganizationByName(request.getName())) {
+            throw new IllegalArgumentException("Name already in use");
+        }
         log.info(" Name: " + request.getName() + "\n" +
         " Address: " + request.getAddress() + "\n");
 

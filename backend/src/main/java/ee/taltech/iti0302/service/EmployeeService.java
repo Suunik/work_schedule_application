@@ -47,6 +47,7 @@ public class EmployeeService {
 
     public void updateEmployee(Integer id, EmployeeResponseDto updates) {
         Employee employee = employeeRepository.findById(id).get();
+        employee.setPassword(passwordEncoder.encode(updates.getPassword()));
 
         employeeMapper.updateEntityFromDto(updates, employee);
         employeeRepository.save(employee);
@@ -56,6 +57,10 @@ public class EmployeeService {
         Employee employee = employeeRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("Employee not found: " + username));
         return employeeMapper.mapToDto(employee);
+    }
+
+    public boolean existsEmployeeByUsername(String username) {
+        return employeeRepository.findByUsername(username).isPresent();
     }
 
     @Transactional
@@ -81,8 +86,9 @@ public class EmployeeService {
         return Jwts.builder()
                 .subject(employee.getUsername())
                 .claims(Map.of(
-                        "userId", employee.getId())
-                )
+                        "userId", employee.getId(),
+                        "role", "employee"
+                ))
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
                 .signWith(key)
