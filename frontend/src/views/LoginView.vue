@@ -9,6 +9,7 @@ const activeTab = ref("Employee")
 const registerUsername = ref("")
 const registerName = ref("")
 const registerPassword = ref("")
+const registerPasswordConfirm = ref("")
 const registerMessage = ref("")
 const registerAddress = ref("")
 
@@ -31,6 +32,10 @@ const endpoints = {
 
 const register = async () => {
   try {
+    if (registerPassword.value !== registerPasswordConfirm.value) {
+      registerMessage.value = "Passwords must be the same"
+      return
+    }
     const request = activeTab.value === "Employee"
         ? { name: registerName.value, username: registerUsername.value, password: registerPassword.value }
         : { name: registerName.value, password: registerPassword.value, address: registerAddress.value }
@@ -40,7 +45,7 @@ const register = async () => {
     window.location.reload()
   } catch (err) {
     console.log(err.response)
-    registerMessage.value = err.response.data.message.replace(/^[a-zA-Z0-9_]+:\s*/i, "") || "Registration failed"
+    registerMessage.value = err.response.data.message.replace(/^\w+:\s*/i, "") || "Registration failed"
   }
 }
 
@@ -59,7 +64,7 @@ const login = async () => {
     await router.push("/")
     window.location.reload()
   } catch (err) {
-    loginMessage.value = err.response.data.message.replace(/^[a-zA-Z0-9_]+:\s*/i, "") || 'Login failed'
+    loginMessage.value = err.response.data.message.replace(/^\w+:\s*/i, "") || 'Login failed'
   }
 }
 
@@ -83,6 +88,7 @@ const login = async () => {
         <input type="text" v-model="registerAddress" placeholder="Address" required/>
       </template>
       <input type="password" v-model="registerPassword" placeholder="Password" required/>
+      <input type="password" v-model="registerPasswordConfirm" placeholder="Retype password" required />
       <button type="submit">Register</button>
       <p class="message">{{ registerMessage }}</p>
     </form>

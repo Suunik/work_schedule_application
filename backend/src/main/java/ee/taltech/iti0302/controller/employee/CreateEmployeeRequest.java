@@ -13,12 +13,12 @@ public class CreateEmployeeRequest {
 
     @NotBlank(message = "Username is required")
     @Size(min = 3, max = 20, message = "Username must be 3-20 characters")
-    @Pattern(regexp = "[a-zA-Z-0-9_]+$", message = "Username can only contain letters, numbers and underscores")
+    @Pattern(regexp = "[a-zõäöüA-ZÕÄÖÜ0-9_]+$", message = "Username can only contain letters, numbers and underscores")
     private String username;
 
     @NotBlank(message = "Password is required")
     @Size(min = 8, message = "Password must be at least 8 characters")
-    @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).*$",
+    @Pattern(regexp = "^(?=.*[a-zõäöü])(?=.*[A-ZÕÄÖÜ])(?=.*\\d).*$",
             message = "Password needs uppercase, lowercase and number")
     private String password;
 }

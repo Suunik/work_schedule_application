@@ -1,6 +1,5 @@
 package ee.taltech.iti0302.controller.organization;
 
-import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -13,7 +12,7 @@ public class CreateOrganizationRequest {
 
     @NotBlank(message = "Password is required")
     @Size(min = 8, message = "Password must be at least 8 characters")
-    @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).*$",
+    @Pattern(regexp = "^(?=.*[a-zõäöü])(?=.*[A-ZÕÄÖÜ])(?=.*\\d).*$",
             message = "Password needs uppercase, lowercase and number")
     private String password;
 
