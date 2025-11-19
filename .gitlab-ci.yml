@@ -7,10 +7,6 @@ variables:
   DOCKER_REGISTRY: docker.io
   DOCKER_IMAGE: supax/iti0302
   
-default:
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-
 build:
   stage: build
   image: gradle:jdk21
@@ -21,6 +17,8 @@ build:
   artifacts:
     paths:
       - backend/build/libs/*.jar
+  rules:
+  - if: '$CI_COMMIT_BRANCH == "main"'
 
 dockerize:
   stage: dockerize
@@ -39,6 +37,8 @@ dockerize:
       docker push $DOCKER_REGISTRY/$DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
       docker tag $DOCKER_REGISTRY/$DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA $DOCKER_REGISTRY/$DOCKER_IMAGE:latest
       docker push $DOCKER_REGISTRY/$DOCKER_IMAGE:latest
+  rules:
+  - if: '$CI_COMMIT_BRANCH == "main"'
 
 deploy:
   stage: deploy
@@ -56,3 +56,5 @@ deploy:
         sudo docker-compose down &&
         sudo docker-compose up -d
       "
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
