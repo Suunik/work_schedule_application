@@ -20,6 +20,7 @@ build:
   rules:
   - if: '$CI_COMMIT_BRANCH == "main"'
 
+
 dockerize:
   stage: dockerize
   image: docker:latest
@@ -40,6 +41,7 @@ dockerize:
   rules:
   - if: '$CI_COMMIT_BRANCH == "main"'
 
+
 deploy:
   stage: deploy
   image: alpine:latest
@@ -57,4 +59,4 @@ deploy:
         sudo docker-compose up -d
       "
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+  - if: '$CI_COMMIT_BRANCH == "main"'
