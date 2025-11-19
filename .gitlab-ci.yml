@@ -6,6 +6,10 @@ stages:
 variables:
   DOCKER_REGISTRY: docker.io
   DOCKER_IMAGE: supax/iti0302
+  
+default:
+  rules:
+      - if: '$CI_COMMIT_BRANCH == "main"'
 
 build:
   stage: build
