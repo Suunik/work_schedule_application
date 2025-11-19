@@ -21,7 +21,7 @@ const columns = [
   { 
     key: 'profile', 
     label: 'Shifts', 
-    link: (row) => `/profile/${row.id}`,
+    link: (row) => `/shifts/${row.id}`,
     linkLabel: 'View Shifts'
   }
 ]
