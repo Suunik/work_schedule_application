@@ -1,0 +1,75 @@
+<script setup>
+import { defineProps } from 'vue'
+
+const props = defineProps({
+  columns: { type: Array, required: true },
+  rows: { type: Array, required: true }
+})
+</script>
+
+<template>
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th v-for="col in columns" :key="col.key">{{ col.label }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="row in rows" :key="row.id">
+          <td v-for="col in columns" :key="col.key">
+            <span v-if="col.link">
+              <router-link :to="col.link(row)" class="link">{{ col.linkLabel || 'View' }}</router-link>
+            </span>
+            <span v-else>
+              {{ row[col.key] }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+
+<style scoped>
+.table-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 80%;
+  background-color: #1a1a1a;
+  color: #fff;
+  font-family: sans-serif;
+  text-align: left;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.table th, .table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.table th {
+  background-color: #222;
+  font-weight: bold;
+}
+
+.table tr:hover {
+  background-color: #2a2a2a;
+}
+
+.link {
+  color: #ffcc00;
+  text-decoration: none;
+  transition: 0.3s;
+  align-items: center;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+</style>
