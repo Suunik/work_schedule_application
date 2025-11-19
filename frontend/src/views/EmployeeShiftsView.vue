@@ -1,0 +1,62 @@
+<script setup>
+import { ref, onMounted} from "vue"
+import { useRoute} from "vue-router";
+import apiClient from "@/services/api";
+import Table from "@/components/Table.vue";
+
+const route = useRoute()
+const employeeId = route.params.id
+
+const employee = ref({
+  name: '',
+})
+
+const shifts = ref([])
+
+const loading = ref(true)
+const message = ref('')
+
+const fetchData = async () => {
+  try {
+    const [employeeRes, shiftsRes] = await Promise.all([
+      apiClient.get(`/employees/${employeeId}`),
+      apiClient.get(`/shifts/employees/${employeeId}`)
+    ])
+    employee.value = { ...employeeRes.data }
+    shifts.value = [...shiftsRes.data]
+  } catch (error) {
+    message.value = "Error fetching data."
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(() => {
+  fetchData()
+})
+
+const shiftColumns = [
+  { key: 'scheduleId', label: 'Schedule' },
+  { key: 'startTime', label: 'Start Time' },
+  { key: 'endTime', label: 'End Time' },
+]
+</script>
+
+<template>
+    <div class="employee-name">{{ employee.name }} Shifts</div>
+    <Table
+    :columns=shiftColumns
+    :rows=shifts>
+    </Table>
+</template>
+
+<style scoped>
+.employee-name {
+    color: #ffcc00;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+</style>
