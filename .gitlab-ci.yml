@@ -6,7 +6,7 @@ stages:
 variables:
   DOCKER_REGISTRY: docker.io
   DOCKER_IMAGE: supax/iti0302
-
+  
 build:
   stage: build
   image: gradle:jdk21
