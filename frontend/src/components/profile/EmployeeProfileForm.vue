@@ -1,8 +1,7 @@
 <script setup>
-import { ref, onMounted} from "vue"
+import { ref, onMounted } from "vue"
 import apiClient from "@/services/api";
 import { jwtDecode } from "jwt-decode";
-import router from "@/router/index.js";
 
 const form = ref({
   name: '',
@@ -16,11 +15,10 @@ const loading = ref(true)
 const message = ref('')
 
 const token = localStorage.getItem("user-token")
-
 const decoded = jwtDecode(token)
-const employeeId = decoded["userId"]
+const id = decoded["userId"]
 
-const fetchEmployee = async () => {
+const fetchProfile = async () => {
   try {
     const response = await apiClient.get(`/employees/me`)
     form.value = { ...response.data }
@@ -32,9 +30,9 @@ const fetchEmployee = async () => {
   }
 }
 
-const updateEmployee = async () => {
+const updateProfile = async () => {
   try {
-    await apiClient.patch(`/employees/${employeeId}`, form.value)
+    await apiClient.patch(`/employees/${id}`, form.value)
     message.value = "Profile updated successfully!"
     original.value = { ...form.value }
   } catch (error) {
@@ -46,56 +44,52 @@ const resetForm = () => {
   form.value = { ...original.value }
   message.value = ''
 }
+
 const logOut = () => {
   localStorage.removeItem("user-token")
-  window.location.reload()
+  sessionStorage.clear()
+  window.location.href = "/login"
 }
 
 onMounted(() => {
-  fetchEmployee()
+  fetchProfile()
 })
 </script>
 
+
 <template>
-  <div>
-    <h2>Profile</h2>
-
-    <div v-if="loading">Loading profile...</div>
-
-    <form v-else @submit.prevent="updateEmployee">
-      <div>
-        <label>Name:</label>
+  <form v-if="!loading" @submit.prevent="updateProfile">
+    <div>
+      <label>Name:
         <input v-model="form.name" type="text" />
-      </div>
+      </label>
+    </div>
 
-      <div>
-        <label>Username</label>
+    <div>
+      <label>Username:
         <input v-model="form.username" type="text" />
-      </div>
+      </label>
+    </div>
 
-      <div>
-        <label>Password</label>
+    <div>
+      <label>Password:
         <input type="password" v-model="form.password" />
-      </div>
+      </label>
+    </div>
 
-      <div>
-        <label>Organization ID</label>
+    <div>
+      <label>Organization ID:
         <input v-model="form.organizationId" type="text" />
-      </div>
+      </label>
+    </div>
 
-      <div>
-        <button type="button" @click="resetForm">Reset</button>
-        <button type="submit">Save changes</button>
-      </div>
-      <div>
-        <button type="button" @click="logOut">Log out</button>
-      </div>
+    <div>
+      <button type="button" @click="resetForm">Reset</button>
+      <button type="submit">Save changes</button>
+      <button type="button" @click="logOut">Log out</button>
+    </div>
 
-      <p v-if="message">{{ message }}</p>
-    </form>
-  </div>
+    <p v-if="message">{{ message }}</p>
+  </form>
+  <div v-else>Loading profile...</div>
 </template>
-
-<style scoped>
-
-</style>

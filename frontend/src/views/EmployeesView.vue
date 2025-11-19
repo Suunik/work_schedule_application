@@ -35,6 +35,3 @@ onMounted(() => {
     </tr>
   </tbody>
 </template>
-
-<style scoped>
-</style>

@@ -86,8 +86,9 @@ public class EmployeeService {
         return Jwts.builder()
                 .subject(employee.getUsername())
                 .claims(Map.of(
-                        "userId", employee.getId())
-                )
+                        "userId", employee.getId(),
+                        "role", "employee"
+                ))
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
                 .signWith(key)
