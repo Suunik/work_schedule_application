@@ -1,0 +1,93 @@
+<script setup>
+import { Home, Users, Calendar, Info } from "lucide-vue-next";
+</script>
+
+<template>
+  <aside class="menu">
+    <ul>
+      <li>
+        <a href="/">
+          <Home class="icon"/>
+          <span class="label">Home</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/employees">
+          <Users class="icon" />
+          <span class="label">Employees</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/calendar">
+          <Calendar class="icon" />
+          <span class="label">Calendar</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/about">
+           <Info class="icon" />
+          <span class="label">About</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+</template>
+
+<style scoped>
+.menu {
+  width: 60px;
+  background-color: #1a1a1a;
+  overflow: hidden;
+  transition: width 0.2s ease;
+}
+
+.menu:hover {
+  width: 200px;
+}
+
+.menu:not(:hover) .icon {
+    size: 100%;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  gap: 1rem;
+  color: #ffcc00;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+a:hover {
+  background-color: #333;
+}
+
+.icon {
+  font-size: 2rem;
+  min-width: 2.2rem;
+  text-align: center;
+}
+
+.menu .label {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transition: opacity 0.15s ease, width 0.15s ease;
+}
+
+.menu:hover .label {
+  opacity: 1;
+  width: auto;
+}
+</style>
