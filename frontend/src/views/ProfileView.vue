@@ -1,23 +1,41 @@
 <script setup>
-import EmployeeProfileForm from '@/components/profile/EmployeeProfileForm.vue'
-import OrganizationProfileForm from '@/components/profile/OrganizationProfileForm.vue'
+import ProfileForm from '../components/profile/ProfileForm.vue';
 import { jwtDecode } from "jwt-decode";
 import router from "@/router/index.js";
 
-const token = localStorage.getItem("user-token")
-
+const token = localStorage.getItem("user-token");
 if (!token) {
-  router.push("/login")
+  router.push("/login");
 }
 
-const decoded = jwtDecode(token)
-const role = decoded["role"]
+const decoded = jwtDecode(token);
+const role = decoded["role"];
+
+const orgFields = [
+  { key: "name", label: "Organization Name", type: "text" },
+  { key: "address", label: "Address", type: "text" },
+  { key: "password", label: "Password", type: "password" },
+];
+
+const empFields = [
+  { key: "name", label: "Name", type: "text" },
+  { key: "username", label: "Username", type: "text" },
+  { key: "organizationId", label: "Organization ID", type: "text" },
+  { key: "password", label: "Password", type: "password" },
+];
 </script>
 
 <template>
-  <div>
-    <h2>Profile</h2>
-    <EmployeeProfileForm v-if="role === 'employee'" />
-    <OrganizationProfileForm v-else-if="role === 'organization'" />
-  </div>
+  <ProfileForm
+    v-if="role === 'organization'"
+    api-base="organizations"
+    id-field="organizationId"
+    :fields="orgFields"
+  />
+  <ProfileForm
+    v-if="role === 'employee'"
+    api-base="employees"
+    id-field="userId"
+    :fields="empFields"
+  />
 </template>
