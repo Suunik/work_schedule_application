@@ -47,10 +47,6 @@ This application allows organizations to manage employee schedules, assign shift
 - Node.js (v18+ recommended)
 - npm
 
-### Common
-- Git
-- Internet connection for fetching dependencies
-
 ---
 
 ## How to Run the Application
