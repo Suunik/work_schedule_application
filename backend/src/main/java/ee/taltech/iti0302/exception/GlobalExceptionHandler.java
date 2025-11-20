@@ -11,10 +11,15 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ErrorResponse> handleGeneric(RuntimeException ex) {
-        ErrorResponse error = new ErrorResponse(
-            HttpStatus.INTERNAL_SERVER_ERROR.value(),
-            "Something went wrong"
-        );
+        int status = HttpStatus.INTERNAL_SERVER_ERROR.value();
+        String message = "Something went wrong";
+
+        if ("Wrong username or password".equals(ex.getMessage())) {
+            status = HttpStatus.UNAUTHORIZED.value();
+            message = ex.getMessage();
+        }
+
+        ErrorResponse error = new ErrorResponse(status, message);
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
@@ -35,5 +40,4 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
-    
 }

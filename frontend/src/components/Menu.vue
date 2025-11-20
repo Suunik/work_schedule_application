@@ -1,10 +1,19 @@
 <script setup>
-import { Home, Users, Calendar, Info } from "lucide-vue-next";
+import { Home, Users, Calendar, Info, LogIn, User } from "lucide-vue-next";
+
+const token = localStorage.getItem("user-token")
 </script>
 
 <template>
   <aside class="menu">
     <ul>
+      <li v-if="!token">
+        <a href="/login">
+          <LogIn class="icon" />
+          <span class="label">Log in</span>
+        </a>
+      </li>
+
       <li>
         <a href="/">
           <Home class="icon"/>
@@ -12,14 +21,21 @@ import { Home, Users, Calendar, Info } from "lucide-vue-next";
         </a>
       </li>
 
-      <li>
+      <li v-if="token">
+        <a href="/profile">
+          <User class="icon" />
+          <span class="label">Profile</span>
+        </a>
+      </li>
+
+      <li v-if="token">
         <a href="/employees">
           <Users class="icon" />
           <span class="label">Employees</span>
         </a>
       </li>
 
-      <li>
+      <li v-if="token">
         <a href="/calendar">
           <Calendar class="icon" />
           <span class="label">Calendar</span>
