@@ -1,8 +1,9 @@
 <script setup>
-import { Home, Users, Calendar, Info, LogIn, User, LogOutIcon, LogOut } from "lucide-vue-next";
+import { Home, Users, Calendar, Info, LogIn, User, LogOut } from "lucide-vue-next";
 
 function logout() {
   localStorage.removeItem("user-token");
+  sessionStorage.clear()
   window.location.href = "/login";
 }
 
