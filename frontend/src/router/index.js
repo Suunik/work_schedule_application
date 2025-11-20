@@ -5,6 +5,8 @@ import EmployeeShiftsView from '@/views/EmployeeShiftsView.vue';
 import ProfileView from '@/views/ProfileView.vue';
 import AuthView from '@/views/AuthView.vue';
 
+import auth from "@/services/auth";
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -12,13 +14,14 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: MainView,
+      meta: { requiresAuth: true }
     },
     {
       path: '/employees',
       name: 'employees',
-      component: EmployeesView
+      component: EmployeesView,
     },
-        {
+    {
       path: '/login',
       name: 'login',
       component: AuthView
@@ -26,14 +29,22 @@ const router = createRouter({
     {
       path: '/profile',
       name: 'profile',
-      component: ProfileView
+      component: ProfileView,
     },
     {
       path: '/shifts/:id',
       name: 'shifts',
-      component: EmployeeShiftsView
+      component: EmployeeShiftsView,
     }
   ],
-})
+});
 
-export default router
+router.beforeEach((to, from, next) => {
+  if (to.meta.requiresAuth && !auth.isLoggedIn()) {
+    next('/login');
+  } else {
+    next();
+  }
+});
+
+export default router;
