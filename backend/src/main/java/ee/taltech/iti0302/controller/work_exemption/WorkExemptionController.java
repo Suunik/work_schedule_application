@@ -45,11 +45,6 @@ public class WorkExemptionController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public boolean postWorkExemption(@RequestBody WorkExemptionResponseDto request) {
-        log.info("ID: " + request.getId() + "\n" +
-        " Employee id: " + request.getEmployeeId() + "\n" +
-        " Start time: " + request.getStartTime() + "\n" +
-        " End time: " + request.getEndTime() + "\n");
-
         return workExemptionService.postWorkExemption(request);
     }
 

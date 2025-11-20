@@ -50,14 +50,6 @@ public class EmployeeController {
     @PostMapping("/public")
     @ResponseStatus(HttpStatus.CREATED)
     public void createEmployee(@Valid @RequestBody CreateEmployeeRequest request) {
-        if (employeeService.existsEmployeeByUsername(request.getUsername())) {
-            throw new IllegalArgumentException("Username is already in use");
-        }
-
-        log.info(" Name: " + request.getName() + "\n" +
-                " Username: " + request.getUsername() + "\n" +
-                " Password: " + request.getPassword());
-
         employeeService.createEmployee(request);
     }
 

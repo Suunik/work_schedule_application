@@ -45,12 +45,6 @@ public class ShiftController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public boolean postShift(@RequestBody ShiftResponseDto request) {
-        log.info("ID: " + request.getId() + "\n" +
-                " Employee ID: " + request.getEmployeeId() + "\n" +
-                " Schedule ID: " + request.getScheduleId() + "\n" +
-                " Start time: " + request.getStartTime() + "\n" +
-                " End time: " + request.getEndTime() + "\n");
-
         return shiftService.postShift(request);
     }
     

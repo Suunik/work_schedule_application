@@ -8,11 +8,12 @@ import ee.taltech.iti0302.config.LoginResponse;
 import ee.taltech.iti0302.controller.organization.CreateOrganizationRequest;
 import ee.taltech.iti0302.controller.organization.OrganizationLoginRequest;
 import io.jsonwebtoken.Jwts;
-import org.springframework.context.ApplicationContextException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import ee.taltech.iti0302.controller.organization.OrganizationResponseDto;
+import ee.taltech.iti0302.exception.EntityExistsException;
+import ee.taltech.iti0302.exception.WrongLoginCredentialsException;
 import ee.taltech.iti0302.mapper.OrganizationMapper;
 import ee.taltech.iti0302.repository.organization.Organization;
 import ee.taltech.iti0302.repository.organization.OrganizationRepository;
@@ -45,14 +46,14 @@ public class OrganizationService {
     @Transactional
     public boolean createOrganization(CreateOrganizationRequest request) {
         Organization organization = organizationMapper.toEntity(request);
+        if (organizationRepository.findByName(organization.getName()).isPresent()) {
+            throw new EntityExistsException("Name already in use");
+        }
+
         organization.setPassword(passwordEncoder.encode(organization.getPassword()));
         organizationRepository.save(organization);
 
         return true;
-    }
-
-    public boolean existsOrganizationByName(String name) {
-        return organizationRepository.findByName(name).isPresent();
     }
 
     public void deleteOrganization(Integer id) {
@@ -70,10 +71,10 @@ public class OrganizationService {
 
     public LoginResponse login(OrganizationLoginRequest request) {
         Organization organization = organizationRepository.findByName(request.getName())
-                .orElseThrow(() -> new RuntimeException("Wrong name or password"));
+                .orElseThrow(() -> new WrongLoginCredentialsException());
 
         if (!passwordEncoder.matches(request.getPassword(), organization.getPassword())) {
-            throw new ApplicationContextException("Wrong name or password");
+            throw new WrongLoginCredentialsException();
         }
 
         String token = generateToken(organization);
@@ -95,7 +96,7 @@ public class OrganizationService {
 
     public OrganizationResponseDto getOrganizationByName(String name) {
         Organization organization = organizationRepository.findByName(name)
-                .orElseThrow(() -> new RuntimeException("Organization not found: " + name));
+                .orElseThrow(() -> new EntityExistsException("Organization not found: " + name));
         return organizationMapper.mapToDto(organization);
     }
     
