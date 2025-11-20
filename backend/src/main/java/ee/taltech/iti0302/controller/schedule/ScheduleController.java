@@ -38,11 +38,6 @@ public class ScheduleController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public boolean postSchedule(@RequestBody ScheduleResponseDto request) {
-        log.info("ID: " + request.getId() + "\n" +
-        " Start time: " + request.getStartTime() + "\n" +
-        " End time: " + request.getEndTime() + "\n" +
-        " OrganizationID: " + request.getOrganizationId() + "\n");
-
         return scheduleService.postSchedule(request);
     }
 

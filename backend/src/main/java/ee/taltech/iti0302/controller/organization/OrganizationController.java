@@ -58,12 +58,6 @@ public class OrganizationController {
     @PostMapping("/public")
     @ResponseStatus(HttpStatus.CREATED)
     public boolean postOrganization(@Valid @RequestBody CreateOrganizationRequest request) {
-        if (organizationService.existsOrganizationByName(request.getName())) {
-            throw new IllegalArgumentException("Name already in use");
-        }
-        log.info(" Name: " + request.getName() + "\n" +
-        " Address: " + request.getAddress() + "\n");
-
         return organizationService.createOrganization(request);
     }
 

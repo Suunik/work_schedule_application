@@ -4,11 +4,12 @@ import ee.taltech.iti0302.controller.employee.CreateEmployeeRequest;
 import ee.taltech.iti0302.controller.employee.EmployeeLoginRequest;
 import ee.taltech.iti0302.config.LoginResponse;
 import io.jsonwebtoken.Jwts;
-import org.springframework.context.ApplicationContextException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import ee.taltech.iti0302.controller.employee.EmployeeResponseDto;
+import ee.taltech.iti0302.exception.EntityExistsException;
+import ee.taltech.iti0302.exception.WrongLoginCredentialsException;
 import ee.taltech.iti0302.mapper.EmployeeMapper;
 import ee.taltech.iti0302.repository.employee.Employee;
 import ee.taltech.iti0302.repository.employee.EmployeeRepository;
@@ -55,27 +56,28 @@ public class EmployeeService {
 
     public EmployeeResponseDto getEmployeeByUsername(String username) {
         Employee employee = employeeRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Employee not found: " + username));
+                .orElseThrow(() -> new EntityExistsException("Employee not found: " + username));
         return employeeMapper.mapToDto(employee);
-    }
-
-    public boolean existsEmployeeByUsername(String username) {
-        return employeeRepository.findByUsername(username).isPresent();
     }
 
     @Transactional
     public void createEmployee(CreateEmployeeRequest request) {
         Employee employee = employeeMapper.toEntity(request);
+
+        if (employeeRepository.findByUsername(employee.getUsername()).isPresent()) {
+            throw new EntityExistsException();
+        }
+
         employee.setPassword(passwordEncoder.encode(request.getPassword()));
         employeeRepository.save(employee);
     }
 
     public LoginResponse login(EmployeeLoginRequest request) {
         Employee employee = employeeRepository.findByUsername(request.getUsername())
-                .orElseThrow(() -> new RuntimeException("Wrong username or password"));
+                .orElseThrow(() -> new WrongLoginCredentialsException());
 
         if (!passwordEncoder.matches(request.getPassword(), employee.getPassword())) {
-            throw new ApplicationContextException("Wrong username or password");
+            throw new WrongLoginCredentialsException();
         }
 
         String token = generateToken(employee);
