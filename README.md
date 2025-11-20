@@ -6,6 +6,19 @@ This application allows organizations to manage employee schedules, assign shift
 
 ---
 
+## How to Run the Application
+
+### Backend
+
+Navigate to backend folder and type `docker compose up`
+
+### Frontend
+
+Use `npm install` in the frontend folder to download dependencies
+
+To run the application use `npm run dev` in the frontend folder
+
+
 ## Technology Stack
 
 ### Frontend
@@ -48,15 +61,3 @@ This application allows organizations to manage employee schedules, assign shift
 - npm
 
 ---
-
-## How to Run the Application
-
-### Backend
-
-Navigate to backend folder and type `docker compose up`
-
-### Frontend
-
-Use `npm install` in the frontend folder to download dependencies
-
-To run the application use `npm run dev` in the frontend folder
