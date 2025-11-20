@@ -1,0 +1,163 @@
+<script setup>
+import { ref, onMounted } from "vue";
+import apiClient from "@/services/api";
+import { jwtDecode } from "jwt-decode";
+
+// Destructure props for easier access
+const props = defineProps({
+  apiBase: { type: String, required: true },
+  idField: { type: String, required: true },
+  fields: { type: Array, required: true }
+});
+
+const { apiBase, idField, fields } = props;
+
+const form = ref({});
+const original = ref({});
+const loading = ref(true);
+const message = ref('');
+
+const token = localStorage.getItem("user-token");
+if (!token) {
+  window.location.href = "/login";
+}
+
+const decoded = jwtDecode(token);
+const id = decoded[idField];
+
+fields.forEach(f => {
+  form.value[f.key] = "";
+});
+
+const fetchProfile = async () => {
+  try {
+    const response = await apiClient.get(`/${apiBase}/me`);
+    form.value = { ...form.value, ...response.data }; // merge to preserve keys
+    original.value = { ...form.value };
+  } catch (error) {
+    message.value = `Error fetching ${apiBase.slice(0, -1)} data.`;
+  } finally {
+    loading.value = false;
+  }
+};
+
+const updateProfile = async () => {
+  try {
+    await apiClient.patch(`/${apiBase}/${id}`, form.value);
+    message.value = "Profile updated successfully!";
+    original.value = { ...form.value };
+  } catch (error) {
+    message.value = "Error updating profile.";
+  }
+};
+
+const resetForm = () => {
+  form.value = { ...original.value };
+  message.value = '';
+};
+
+const logOut = () => {
+  localStorage.removeItem("user-token");
+  sessionStorage.clear();
+  window.location.href = "/login";
+};
+
+onMounted(fetchProfile);
+</script>
+
+<template>
+  <div class="profile-wrapper">
+    <form v-if="!loading" @submit.prevent="updateProfile" class="profile-form">
+      <div v-for="field in fields" :key="field.key" class="form-group">
+        <label :for="field.key">{{ field.label }}:</label>
+        <input
+          v-model="form[field.key]"
+          :type="field.type || 'text'"
+          :id="field.key"
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="button" @click="resetForm">Reset</button>
+        <button type="submit">Save changes</button>
+        <button type="button" @click="logOut">Log out</button>
+      </div>
+
+      <p v-if="message" class="message">{{ message }}</p>
+    </form>
+
+    <div v-else>Loading profile...</div>
+  </div>
+</template>
+
+<style scoped>
+.profile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh; /* vertically centered */
+  background-color: #1a1a1a; /* same as menu background */
+  padding: 2rem;
+}
+
+.profile-form {
+  background-color: #1a1a1a;
+  color: #ffcc00; /* same as menu link color */
+  padding: 2rem;
+  border-radius: 10px;
+  width: 350px; /* smaller width */
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+}
+
+.form-group input {
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: none;
+  background-color: #333;
+  color: #ffcc00;
+}
+
+.form-group input:focus {
+  outline: 2px solid #ffcc00;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: none;
+  background-color: #333;
+  color: #ffcc00;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.form-actions button:hover {
+  background-color: #444;
+}
+
+.message {
+  margin-top: 1rem;
+  color: #ffcc00;
+  font-weight: bold;
+  text-align: center;
+}
+</style>
