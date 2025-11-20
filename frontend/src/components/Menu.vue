@@ -1,5 +1,11 @@
 <script setup>
-import { Home, Users, Calendar, Info, LogIn, User } from "lucide-vue-next";
+import { Home, Users, Calendar, Info, LogIn, User, LogOut } from "lucide-vue-next";
+
+function logout() {
+  localStorage.removeItem("user-token");
+  sessionStorage.clear()
+  window.location.href = "/login";
+}
 
 const token = localStorage.getItem("user-token")
 </script>
@@ -48,6 +54,14 @@ const token = localStorage.getItem("user-token")
           <span class="label">About</span>
         </a>
       </li>
+
+      <li v-if="token">
+        <a href="#" @click.prevent="logout">
+          <LogOut class="icon" />
+          <span class="label">Logout</span>
+        </a>
+      </li>
+
     </ul>
   </aside>
 </template>
