@@ -20,9 +20,9 @@ const endpoints = {
 const login = async () => {
   try {
     const request =
-        props.activeTab === "Employee"
-            ? { username: loginUsername.value, password: loginPassword.value }
-            : { name: loginName.value, password: loginPassword.value }
+      props.activeTab === "Employee"
+        ? { username: loginUsername.value, password: loginPassword.value }
+        : { name: loginName.value, password: loginPassword.value }
 
     const res = await apiClient.post(endpoints[props.activeTab], request)
 
@@ -39,17 +39,73 @@ const login = async () => {
 </script>
 
 <template>
-  <form @submit.prevent="login">
-    <template v-if="activeTab === 'Employee'">
-      <input type="text" v-model="loginUsername" placeholder="Username" required />
-    </template>
+  <div class="auth-wrapper">
+    <form @submit.prevent="login" class="auth-form">
+      <template v-if="activeTab === 'Employee'">
+        <input type="text" v-model="loginUsername" placeholder="Username" required />
+      </template>
 
-    <template v-else>
-      <input type="text" v-model="loginName" placeholder="Organization name" required />
-    </template>
+      <template v-else>
+        <input type="text" v-model="loginName" placeholder="Organization name" required />
+      </template>
 
-    <input type="password" v-model="loginPassword" placeholder="Password" required />
-    <button type="submit">Login</button>
-    <p class="message">{{ loginMessage }}</p>
-  </form>
+      <input type="password" v-model="loginPassword" placeholder="Password" required />
+
+      <button type="submit">Login</button>
+
+      <p class="message">{{ loginMessage }}</p>
+    </form>
+  </div>
 </template>
+
+<style scoped>
+.auth-wrapper {
+  background-color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-form {
+  background-color: #1a1a1a;
+  color: #ffcc00;
+  padding: 2rem;
+  width: 350px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-form input {
+  padding: 0.5rem;
+  background-color: #333;
+  color: #ffcc00;
+  border: none;
+  border-radius: 5px;
+}
+
+.auth-form input:focus {
+  outline: 2px solid #ffcc00;
+}
+
+.auth-form button {
+  padding: 0.5rem;
+  background-color: #333;
+  color: #ffcc00;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+
+.auth-form button:hover {
+  background-color: #444;
+}
+
+.message {
+  text-align: center;
+  color: #ffcc00;
+  font-weight: bold;
+}
+</style>
