@@ -96,8 +96,8 @@ deploy-frontend:
     - chmod 700 ~/.ssh
   script:
     - ssh -o StrictHostKeyChecking=no ubuntu@193.40.157.197 "
+      sudo docker rm -f calendar-frontend || true &&
       cd /opt/calendar-frontend &&
-      sudo docker-compose down &&
       sudo docker-compose up -d
       "
   rules:
