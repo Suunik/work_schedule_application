@@ -6,7 +6,7 @@ import '../assets/layout.css'
   <header class="layout-header">
     <div class="header-logo">
       <slot name="logo">
-        <a href="/" class="default-logo">Calendar App</a>
+        <a href="/" class="default-logo">CrewCalendar</a>
       </slot>
     </div>
   </header>
