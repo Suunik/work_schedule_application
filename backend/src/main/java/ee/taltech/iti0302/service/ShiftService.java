@@ -4,6 +4,7 @@ import ee.taltech.iti0302.controller.shift.ShiftResponseDto;
 import ee.taltech.iti0302.mapper.ShiftMapper;
 import ee.taltech.iti0302.repository.shift.Shift;
 import ee.taltech.iti0302.repository.shift.ShiftRepository;
+import jakarta.persistence.EntityNotFoundException;
 import ee.taltech.iti0302.repository.shift.ShiftSpecifications;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import java.util.List;
 public class ShiftService {
     private final ShiftRepository shiftRepository;
     private final ShiftMapper shiftMapper;
+    private static final String ENTITYNOTFOUNDEXCEPTION = "Shift not found";
 
     public List<ShiftResponseDto> getShiftsByEmployeeId(Integer employeeId) {
         List<Shift> shifts = shiftRepository.findByEmployeeId(employeeId);
@@ -32,12 +34,14 @@ public class ShiftService {
     }
 
     public void deleteShift(Integer shiftId) {
-        Shift shift = shiftRepository.findById(shiftId).get();
+        Shift shift = shiftRepository.findById(shiftId)
+                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         shiftRepository.delete(shift);
     }
 
     public void updateShift(Integer shiftId, ShiftResponseDto request) {
-        Shift shift = shiftRepository.findById(shiftId).get();
+        Shift shift = shiftRepository.findById(shiftId)
+                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         shiftMapper.updateEntityFromDto(request, shift);
         shiftRepository.save(shift);
     }

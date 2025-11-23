@@ -6,5 +6,6 @@ import java.util.Optional;
 
 public interface OrganizationRepository extends JpaRepository<Organization, Integer> {
     Optional<Organization> findByName(String name);
+    Optional<Organization> findById(Integer id);
 
 }

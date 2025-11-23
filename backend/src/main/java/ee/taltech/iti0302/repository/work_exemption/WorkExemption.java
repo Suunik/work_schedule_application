@@ -18,6 +18,6 @@ public class WorkExemption {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private Integer employeeId;
-    private LocalTime StartTime;
-    private LocalTime EndTime;
+    private LocalTime startTime;
+    private LocalTime endTime;
 }
