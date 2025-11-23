@@ -8,6 +8,7 @@ import ee.taltech.iti0302.config.LoginResponse;
 import ee.taltech.iti0302.controller.organization.CreateOrganizationRequest;
 import ee.taltech.iti0302.controller.organization.OrganizationLoginRequest;
 import io.jsonwebtoken.Jwts;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -30,9 +31,11 @@ public class OrganizationService {
     private final OrganizationMapper organizationMapper;
     private final PasswordEncoder passwordEncoder;
     private final SecretKey key;
+    private static final String ENTITYNOTFOUNDEXCEPTION = "Organization not found";
 
     public OrganizationResponseDto getOrganization(Integer id) {
-        Organization organization = organizationRepository.findById(id).get();
+        Organization organization = organizationRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
 
         return organizationMapper.mapToDto(organization);
     }
@@ -57,13 +60,15 @@ public class OrganizationService {
     }
 
     public void deleteOrganization(Integer id) {
-        Organization organization = organizationRepository.findById(id).get();
+        Organization organization = organizationRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
 
         organizationRepository.delete(organization);
     }
 
     public void updateOrganization(Integer id, OrganizationResponseDto updates) {
-        Organization organization = organizationRepository.findById(id).get();
+        Organization organization = organizationRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         organizationMapper.updateEntityFromDto(updates, organization);
 
         organizationRepository.save(organization);
@@ -71,7 +76,7 @@ public class OrganizationService {
 
     public LoginResponse login(OrganizationLoginRequest request) {
         Organization organization = organizationRepository.findByName(request.getName())
-                .orElseThrow(() -> new WrongLoginCredentialsException());
+                .orElseThrow(WrongLoginCredentialsException::new);
 
         if (!passwordEncoder.matches(request.getPassword(), organization.getPassword())) {
             throw new WrongLoginCredentialsException();

@@ -4,6 +4,8 @@ import ee.taltech.iti0302.controller.employee.CreateEmployeeRequest;
 import ee.taltech.iti0302.controller.employee.EmployeeLoginRequest;
 import ee.taltech.iti0302.config.LoginResponse;
 import io.jsonwebtoken.Jwts;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +23,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmployeeService {
@@ -28,15 +31,18 @@ public class EmployeeService {
     private final EmployeeMapper employeeMapper;
     private final PasswordEncoder passwordEncoder;
     private final SecretKey key;
+    private static final String ENTITYNOTFOUNDEXCEPTION = "Employee not found";
 
     public EmployeeResponseDto getEmployee(Integer id) {
-        Employee employee = employeeRepository.findById(id).get();
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         
         return employeeMapper.mapToDto(employee);
     }
 
     public void deleteEmployee(Integer id) {
-        Employee employee = employeeRepository.findById(id).get();
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         employeeRepository.delete(employee);
     }
 
@@ -47,7 +53,8 @@ public class EmployeeService {
     }
 
     public void updateEmployee(Integer id, EmployeeResponseDto updates) {
-        Employee employee = employeeRepository.findById(id).get();
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         employee.setPassword(passwordEncoder.encode(updates.getPassword()));
 
         employeeMapper.updateEntityFromDto(updates, employee);
@@ -74,7 +81,7 @@ public class EmployeeService {
 
     public LoginResponse login(EmployeeLoginRequest request) {
         Employee employee = employeeRepository.findByUsername(request.getUsername())
-                .orElseThrow(() -> new WrongLoginCredentialsException());
+                .orElseThrow(WrongLoginCredentialsException::new);
 
         if (!passwordEncoder.matches(request.getPassword(), employee.getPassword())) {
             throw new WrongLoginCredentialsException();
