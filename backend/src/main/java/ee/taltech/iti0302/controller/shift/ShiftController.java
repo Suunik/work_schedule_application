@@ -29,6 +29,15 @@ public class ShiftController {
     }
 
     @Operation(
+    summary = "Get a future shifts with the employeeID from the system.",
+    description = "Returns the future shifts with the given employee ID if it exists."
+    )
+    @GetMapping("/employees/{id}/future")
+    public List<ShiftResponseDto> getFutureShiftsByEmployee(@PathVariable("id") Integer employeeId) {
+        return shiftService.getFutureShiftsByEmployeeId(employeeId);
+    }
+
+    @Operation(
     summary = "Get all the shifts with the employeeId from the system.",
     description = "Returns every shift that a given employee has."
     )
@@ -69,4 +78,6 @@ public class ShiftController {
     public void updateShift(@PathVariable("id") Integer id, @RequestBody ShiftResponseDto shift) {
         shiftService.updateShift(id, shift);
     }
+
+
 }

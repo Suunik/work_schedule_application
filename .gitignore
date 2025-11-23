@@ -40,3 +40,5 @@ node_modules/
 backend/postgres-data
 backend/.env
 backend/src/main/resources/application-local.properties
+
+frontend/vite.config.js
