@@ -9,5 +9,6 @@
     <include file="db/changelog/schedule.xml"/>
     <include file="db/changelog/shift.xml"/>
     <include file="db/changelog/work-exemption.xml"/>
+    <include file="db/changelog/more-shifts.xml"/>
 
 </databaseChangeLog>
