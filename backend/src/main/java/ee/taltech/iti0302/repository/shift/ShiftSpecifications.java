@@ -2,11 +2,11 @@ package ee.taltech.iti0302.repository.shift;
 
 import java.time.LocalDateTime;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 
+@RequiredArgsConstructor
 public class ShiftSpecifications {
-
-    private ShiftSpecifications(){}
 
     public static Specification<Shift> hasEmployeeId(Integer employeeId) {
         return (root, query, cb) ->
