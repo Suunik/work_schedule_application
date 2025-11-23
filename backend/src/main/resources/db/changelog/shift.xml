@@ -84,20 +84,6 @@
             <column name="start_time" valueDate="2025-09-23T11:30:00"/>
             <column name="end_time" valueDate="2025-09-23T15:30:00"/>
         </insert>
-
-        <insert tableName="shift">
-            <column name="employee_id" valueNumeric="1"/>
-            <column name="schedule_id" valueNumeric="2"/>
-            <column name="start_time" valueDate="2025-12-22T13:00:00"/>
-            <column name="end_time" valueDate="2025-12-22T17:00:00"/>
-        </insert>
-
-        <insert tableName="shift">
-            <column name="employee_id" valueNumeric="2"/>
-            <column name="schedule_id" valueNumeric="3"/>
-            <column name="start_time" valueDate="2025-12-23T11:30:00"/>
-            <column name="end_time" valueDate="2025-12-23T15:30:00"/>
-        </insert>
     </changeSet>
 
 </databaseChangeLog>
