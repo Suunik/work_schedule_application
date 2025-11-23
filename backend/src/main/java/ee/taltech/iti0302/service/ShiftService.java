@@ -4,6 +4,7 @@ import ee.taltech.iti0302.controller.shift.ShiftResponseDto;
 import ee.taltech.iti0302.mapper.ShiftMapper;
 import ee.taltech.iti0302.repository.shift.Shift;
 import ee.taltech.iti0302.repository.shift.ShiftRepository;
+import ee.taltech.iti0302.repository.shift.ShiftSpecifications;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -39,5 +40,11 @@ public class ShiftService {
         Shift shift = shiftRepository.findById(shiftId).get();
         shiftMapper.updateEntityFromDto(request, shift);
         shiftRepository.save(shift);
+    }
+
+    public List<ShiftResponseDto> getFutureShiftsByEmployeeId(Integer employeeId) {
+        List<Shift> shifts = shiftRepository.findAll(ShiftSpecifications.hasEmployeeId(employeeId)
+                .and(ShiftSpecifications.hasFutureDate()));
+        return shiftMapper.mapToDto(shifts);
     }
 }
