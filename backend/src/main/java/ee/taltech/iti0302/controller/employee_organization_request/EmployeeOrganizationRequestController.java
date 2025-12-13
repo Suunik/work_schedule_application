@@ -3,7 +3,9 @@ package ee.taltech.iti0302.controller.employee_organization_request;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -45,5 +47,10 @@ public class EmployeeOrganizationRequestController {
     @ResponseStatus(HttpStatus.CREATED)
     public void createRequest(@RequestBody CreateEmployeeOrganizationRequestResponseDto request) {
         employeeOrganizationRequestService.createRequest(request);
+    }
+
+    @PatchMapping("/status")
+    public void updateStatus(@RequestBody UpdateEmployeeOrganizationRequestResponseDto request) {
+        employeeOrganizationRequestService.updateStatus(request);
     }
 }
