@@ -6,7 +6,6 @@ import org.mapstruct.*;
 
 import java.util.List;
 
-
 @Mapper(componentModel = "spring",
         unmappedTargetPolicy = ReportingPolicy.IGNORE,
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
@@ -17,4 +16,3 @@ public interface ShiftMapper {
     @Mapping(target = "id", ignore = true)
     void updateEntityFromDto(ShiftResponseDto dto, @MappingTarget Shift entity);
 }
-
