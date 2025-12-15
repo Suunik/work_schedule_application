@@ -30,10 +30,10 @@ const mode = defineModel() // "Login" / "Register"
 button {
   flex: 1;
   padding: 0.7rem;
-  background: #333;
+  background: var(--color-bg-hover);
   border: none;
   border-radius: 8px;
-  color: #ffcc00;
+  color: var(--color-primary);
   cursor: pointer;
   transition: 0.2s ease;
   font-size: 1rem;
@@ -41,12 +41,12 @@ button {
 }
 
 button:hover {
-  background: #444;
+  background: var(--color-button-hover);
 }
 
 button.active {
-  background: #ffcc00;
-  color: #1a1a1a;
+  background: var(--color-primary);
+  color: var(--color-bg-dark);
   font-weight: 700;
 }
 </style>

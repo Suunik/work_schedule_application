@@ -64,14 +64,14 @@ const register = async () => {
 
 <style scoped>
 .auth-wrapper {
-  background-color: #1a1a1a;
+  background-color: var(--color-bg-dark);
   display: flex;
   justify-content: center;
 }
 
 .auth-form {
-  background-color: #1a1a1a;
-  color: #ffcc00;
+  background-color: var(--color-bg-dark);
+  color: var(--color-primary);
   padding: 2rem;
   width: 350px;
   border-radius: 10px;
@@ -83,20 +83,20 @@ const register = async () => {
 
 .auth-form input {
   padding: 0.5rem;
-  background-color: #333;
-  color: #ffcc00;
+  background-color: var(--color-bg-hover);
+  color: var(--color-primary);
   border: none;
   border-radius: 5px;
 }
 
 .auth-form input:focus {
-  outline: 2px solid #ffcc00;
+  outline: 2px solid var(--color-primary);
 }
 
 .auth-form button {
   padding: 0.5rem;
-  background-color: #333;
-  color: #ffcc00;
+  background-color: var(--color-bg-hover);
+  color: var(--color-primary);
   border: none;
   border-radius: 5px;
   cursor: pointer;
@@ -104,12 +104,12 @@ const register = async () => {
 }
 
 .auth-form button:hover {
-  background-color: #444;
+  background-color: var(--color-button-hover);
 }
 
 .message {
   text-align: center;
-  color: #ffcc00;
+  color: var(--color-primary);
   font-weight: bold;
 }
 </style>

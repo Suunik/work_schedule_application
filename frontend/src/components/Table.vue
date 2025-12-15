@@ -41,8 +41,8 @@ const props = defineProps({
 .table {
   border-collapse: collapse;
   width: 80%;
-  background-color: #1a1a1a;
-  color: #fff;
+  background-color: var(--color-bg-dark);
+  color: var(--color-primary);
   font-family: sans-serif;
   text-align: left;
   box-shadow: 0 0 10px rgba(0,0,0,0.3);
@@ -59,11 +59,11 @@ const props = defineProps({
 }
 
 .table tr:hover {
-  background-color: #2a2a2a;
+  background-color: var(--color-bg-secondary);
 }
 
 .link {
-  color: #ffcc00;
+  color: var(--color-primary);
   text-decoration: none;
   transition: 0.3s;
   align-items: center;
