@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="2025-12-12-create-employee-organization-request" author="Martin Parts">
+        <createTable tableName="employee_organization_request">
+            <column name="id" type="integer" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+
+            <column name="organization_id" type="integer">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="employee_id" type="integer">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2025-12-12-fk-request-organization" author="Martin Parts">
+        <addForeignKeyConstraint
+                baseTableName="employee_organization_request"
+                baseColumnNames="organization_id"
+                referencedTableName="organization"
+                referencedColumnNames="id"
+                constraintName="fk_request_organization"/>
+    </changeSet>
+
+    <changeSet id="2025-12-12-fk-request-employee" author="Martin Parts">
+        <addForeignKeyConstraint
+                baseTableName="employee_organization_request"
+                baseColumnNames="employee_id"
+                referencedTableName="employee"
+                referencedColumnNames="id"
+                constraintName="fk_request_employee"/>
+    </changeSet>
+
+</databaseChangeLog>

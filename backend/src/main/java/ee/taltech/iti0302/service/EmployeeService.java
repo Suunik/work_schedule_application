@@ -5,7 +5,8 @@ import ee.taltech.iti0302.controller.employee.EmployeeLoginRequest;
 import ee.taltech.iti0302.config.LoginResponse;
 import io.jsonwebtoken.Jwts;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.extern.slf4j.Slf4j;
+
+import org.mapstruct.Named;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +24,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmployeeService {
@@ -102,5 +102,12 @@ public class EmployeeService {
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
                 .signWith(key)
                 .compact();
+    }
+
+    @Named("usernameToId")
+    public Integer usernameToId(String username) {
+        return employeeRepository.findByUsername(username)
+                .orElseThrow(() -> new EntityExistsException(ENTITYNOTFOUNDEXCEPTION))
+                .getId();
     }
 }
