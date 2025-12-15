@@ -3,7 +3,6 @@ package ee.taltech.iti0302.controller.employee_organization_request;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -49,6 +48,10 @@ public class EmployeeOrganizationRequestController {
         employeeOrganizationRequestService.createRequest(request);
     }
 
+    @Operation(
+    summary = "Update the status of the request.",
+    description = "Status of the request is updated and saved into the system."
+    )
     @PatchMapping("/status")
     public void updateStatus(@RequestBody UpdateEmployeeOrganizationRequestResponseDto request) {
         employeeOrganizationRequestService.updateStatus(request);

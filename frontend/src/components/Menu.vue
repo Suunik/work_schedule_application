@@ -1,5 +1,5 @@
 <script setup>
-import { Home, Users, Calendar, Info, LogIn, User, LogOut } from "lucide-vue-next";
+import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut } from "lucide-vue-next";
 
 function logout() {
   localStorage.removeItem("user-token");
@@ -52,6 +52,14 @@ const token = localStorage.getItem("user-token")
         <a href="/about">
            <Info class="icon" />
           <span class="label">About</span>
+        </a>
+      </li>
+
+      
+      <li v-if="token">
+        <a href="/add-employee">
+          <UserPlus class="icon" />
+          <span class="label">Add Employee</span>
         </a>
       </li>
 
