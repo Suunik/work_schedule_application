@@ -5,6 +5,7 @@ import EmployeeShiftsView from '@/views/EmployeeShiftsView.vue';
 import ProfileView from '@/views/ProfileView.vue';
 import AuthView from '@/views/AuthView.vue';
 import AddEmployeeView from '@/views/AddEmployeeView.vue';
+import OrganizationRequestsView from '@/views/OrganizationRequestsView.vue';
 
 import auth from "@/services/auth";
 
@@ -37,10 +38,15 @@ const router = createRouter({
       name: 'shifts',
       component: EmployeeShiftsView,
     },
-        {
+    {
       path: '/add-employee',
       name: 'add-employee',
       component: AddEmployeeView,
+    },
+    {
+      path: '/organization-requests',
+      name: 'organization-requests',
+      component: OrganizationRequestsView,
     },
   ],
 });
