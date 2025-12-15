@@ -69,7 +69,7 @@ const token = localStorage.getItem("user-token")
 <style scoped>
 .menu {
   width: 60px;
-  background-color: #1a1a1a;
+  background-color: var(--color-bg-dark);
   overflow: hidden;
   transition: width 0.2s ease;
 }
@@ -93,14 +93,14 @@ a {
   align-items: center;
   padding: 1rem;
   gap: 1rem;
-  color: #ffcc00;
+  color: var(--color-primary);
   text-decoration: none;
   transition: background-color 0.2s;
   white-space: nowrap;
 }
 
 a:hover {
-  background-color: #333;
+  background-color: var(--color-bg-hover);
 }
 
 .icon {

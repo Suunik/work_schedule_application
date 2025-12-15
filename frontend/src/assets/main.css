@@ -1,2 +1,12 @@
 @import './base.css';
 
+:root {
+  --color-primary: #ffcc00;
+  --color-primary-light: #ffe066;
+  --color-bg-dark: #1a1a1a;
+  --color-bg-dark-lighter: #1e1e1e;
+  --color-bg-secondary: #2a2a2a;
+  --color-bg-hover: #333;
+  --color-button-hover: #444;
+  --text-decoration-hover: underline;
+}

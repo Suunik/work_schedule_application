@@ -52,7 +52,7 @@ const shiftColumns = [
 
 <style scoped>
 .employee-name {
-    color: #ffcc00;
+    color: var(--color-primary);
     text-decoration: none;
     font-size: 1.5rem;
     font-weight: bold;

@@ -95,17 +95,17 @@ onMounted(fetchProfile);
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 80vh; /* vertically centered */
-  background-color: #1a1a1a; /* same as menu background */
+  min-height: 80vh;
+  background-color: var(--color-bg-dark);
   padding: 2rem;
 }
 
 .profile-form {
   background-color: #1a1a1a;
-  color: #ffcc00; /* same as menu link color */
+  color: var(--color-primary);
   padding: 2rem;
   border-radius: 10px;
-  width: 350px; /* smaller width */
+  width: 350px;
   box-shadow: 0 0 20px rgba(0,0,0,0.5);
   display: flex;
   flex-direction: column;
@@ -125,12 +125,12 @@ onMounted(fetchProfile);
   padding: 0.5rem;
   border-radius: 5px;
   border: none;
-  background-color: #333;
-  color: #ffcc00;
+  background-color: var(--color-bg-hover);
+  color: var(--color-primary);
 }
 
 .form-group input:focus {
-  outline: 2px solid #ffcc00;
+  outline: 2px solid var(--color-primary);
 }
 
 .form-actions {
@@ -144,19 +144,19 @@ onMounted(fetchProfile);
   padding: 0.5rem;
   border-radius: 5px;
   border: none;
-  background-color: #333;
-  color: #ffcc00;
+  background-color: var(--color-bg-hover);
+  color: var(--color-primary);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .form-actions button:hover {
-  background-color: #444;
+  background-color: var(--color-button-hover);
 }
 
 .message {
   margin-top: 1rem;
-  color: #ffcc00;
+  color: var(--color-primary);
   font-weight: bold;
   text-align: center;
 }

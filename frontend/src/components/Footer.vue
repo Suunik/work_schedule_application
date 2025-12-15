@@ -14,6 +14,6 @@ import '../assets/layout.css'
 </template>
 
 <style>
-.footer-content a { color: #ffcc00; margin: 0 0.5rem; text-decoration: none; } 
+.footer-content a { color: var(--color-primary); margin: 0 0.5rem; text-decoration: none; } 
 .footer-content a:hover { text-decoration: underline; }
 </style>
