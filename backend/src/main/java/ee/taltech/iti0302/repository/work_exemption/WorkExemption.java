@@ -20,4 +20,5 @@ public class WorkExemption {
     private Integer employeeId;
     private LocalTime startTime;
     private LocalTime endTime;
+    private String exemptionReason;
 }

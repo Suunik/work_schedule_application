@@ -11,5 +11,7 @@
     <include file="db/changelog/work-exemption.xml"/>
     <include file="db/changelog/more-shifts.xml"/>
     <include file="db/changelog/employee-organization-request.xml"/>
+    <include file="db/changelog/work-exemption-reason.xml"/>
+    <include file="db/changelog/schedule-name.xml"/>
 
 </databaseChangeLog>

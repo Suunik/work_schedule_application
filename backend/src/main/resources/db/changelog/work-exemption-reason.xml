@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- 1. Add column as nullable -->
+    <changeSet id="2025-09-24-add-exemption-reason" author="Martin Parts">
+        <addColumn tableName="work_exemption">
+            <column name="exemption_reason" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- 2. Populate existing rows -->
+    <changeSet id="2025-09-24-populate-exemption-reason" author="Martin Parts">
+        <update tableName="work_exemption">
+            <column name="exemption_reason" value="Vacation"/>
+            <where>employee_id = 1</where>
+        </update>
+
+        <update tableName="work_exemption">
+            <column name="exemption_reason" value="Sick day"/>
+            <where>employee_id = 2</where>
+        </update>
+    </changeSet>
+
+</databaseChangeLog>

@@ -16,4 +16,6 @@ public class WorkExemptionResponseDto {
     private LocalTime startTime;
     @Schema(description = "End time of the work exemption", example = "12:00:00")
     private LocalTime endTime;
+    @Schema(description = "Reason for the exemption", example = "sick day")
+    private String exemptionReason;
 }

@@ -16,4 +16,6 @@ public class ScheduleResponseDto {
     private LocalDateTime endTime;
     @Schema(description = "Id of the organization the schedule belongs to", example = "1")
     private Integer organizationId;
+    @Schema(description = "Name of the schedule", example = "1")
+    private String name;
 }

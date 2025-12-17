@@ -20,4 +20,5 @@ public class Schedule {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private Integer organizationId;
+    private String name;
 }
