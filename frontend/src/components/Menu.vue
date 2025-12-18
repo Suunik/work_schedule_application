@@ -1,5 +1,5 @@
 <script setup>
-import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail } from "lucide-vue-next";
+import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail, PlusCircle } from "lucide-vue-next";
 import { jwtDecode } from "jwt-decode"
 import {computed} from "vue";
 
@@ -10,10 +10,6 @@ function logout() {
 }
 
 const token = localStorage.getItem("user-token")
-const role = computed(() => {
-  if (!token) return null
-  return jwtDecode(token)["role"]
-})
 </script>
 
 <template>
@@ -40,14 +36,7 @@ const role = computed(() => {
         </a>
       </li>
 
-      <li v-if="token && role === 'employee'">
-        <a href="/organization-requests">
-          <Mail class="icon"/>
-          <span class="label">Requests</span>
-        </a>
-      </li>
-
-      <li v-if="token && role === 'organization'">
+      <li v-if="token">
         <a href="/employees">
           <Users class="icon" />
           <span class="label">Employees</span>
@@ -63,13 +52,13 @@ const role = computed(() => {
 
       <li>
         <a href="/about">
-          <Info class="icon" />
+           <Info class="icon" />
           <span class="label">About</span>
         </a>
       </li>
 
-
-      <li v-if="token && role === 'organization'">
+      
+      <li v-if="token">
         <a href="/add-employee">
           <UserPlus class="icon" />
           <span class="label">Add Employee</span>
@@ -100,7 +89,7 @@ const role = computed(() => {
 }
 
 .menu:not(:hover) .icon {
-  size: 100%;
+    size: 100%;
 }
 
 ul {

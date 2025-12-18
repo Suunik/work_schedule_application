@@ -32,12 +32,12 @@ public class EmployeeController {
     }
 
     @Operation(
-    summary = "Get a list of employees from the system.",
-    description = "Returns every employee that exist in the system."
+        summary = "Get a list of employees",
+        description = "Returns all employees, optionally filtered by organizationId"
     )
     @GetMapping
-    public List<EmployeeResponseDto> getEmployees() {
-        return employeeService.getEmployees();
+    public List<EmployeeResponseDto> getEmployees(@RequestParam(required = false) Integer organizationId) {
+        return employeeService.getEmployees(organizationId);
     }
 
     @Operation(
@@ -92,4 +92,5 @@ public class EmployeeController {
     public LoginResponse login(@RequestBody EmployeeLoginRequest request) {
         return employeeService.login(request);
     }
+
 }
