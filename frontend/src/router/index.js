@@ -4,8 +4,8 @@ import EmployeesView from '@/views/EmployeesView.vue'
 import EmployeeShiftsView from '@/views/EmployeeShiftsView.vue';
 import ProfileView from '@/views/ProfileView.vue';
 import AuthView from '@/views/AuthView.vue';
-
-import auth from "@/services/auth";
+import AddEmployeeView from '@/views/AddEmployeeView.vue';
+import auth, { requireOrganization } from "@/services/auth";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,6 +20,7 @@ const router = createRouter({
       path: '/employees',
       name: 'employees',
       component: EmployeesView,
+      beforeEnter: requireOrganization
     },
     {
       path: '/login',
@@ -35,7 +36,13 @@ const router = createRouter({
       path: '/shifts/:id',
       name: 'shifts',
       component: EmployeeShiftsView,
-    }
+    },
+    {
+      path: '/add-employee',
+      name: 'add-employee',
+      component: AddEmployeeView,
+      beforeEnter: requireOrganization
+    },
   ],
 });
 

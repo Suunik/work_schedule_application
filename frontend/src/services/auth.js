@@ -1,5 +1,15 @@
+import {jwtDecode} from "jwt-decode";
+
 export function getToken() {
   return localStorage.getItem("user-token");
+}
+
+export function getRole() {
+  const token = getToken();
+  if (!token) return null;
+
+  return jwtDecode(token)["role"];
+
 }
 
 export function isLoggedIn() {
@@ -19,9 +29,25 @@ export function requireAuth(to, from, next) {
   }
 }
 
+export function requireOrganization(to, from, next) {
+  if (!isLoggedIn()) {
+    next("/login");
+    return;
+  }
+
+  const role = getRole();
+
+  if (role !== "organization") {
+    next("/");
+  } else {
+    next();
+  }
+}
+
 export default {
   getToken,
   isLoggedIn,
   logOut,
-  requireAuth
+  requireAuth,
+  requireOrganization
 };

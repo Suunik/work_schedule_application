@@ -41,7 +41,6 @@ const mode = ref("Login")          // Login or Register
   font-family: "Inter", sans-serif;
 }
 
-/* Inputs */
 input {
   width: 100%;
   padding: 0.7rem;
@@ -50,7 +49,6 @@ input {
   font-size: 0.95rem;
 }
 
-/* Button */
 button {
   padding: 0.7rem;
   margin-bottom: 0.5rem;
@@ -63,7 +61,6 @@ button {
   width: 50%;
 }
 
-/* Section titles */
 h2 {
   margin-top: 0.5rem;
   margin-bottom: 1rem;
