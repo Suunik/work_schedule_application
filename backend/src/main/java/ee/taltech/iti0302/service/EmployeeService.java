@@ -7,6 +7,7 @@ import io.jsonwebtoken.Jwts;
 import jakarta.persistence.EntityNotFoundException;
 
 import org.mapstruct.Named;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +17,7 @@ import ee.taltech.iti0302.exception.WrongLoginCredentialsException;
 import ee.taltech.iti0302.mapper.EmployeeMapper;
 import ee.taltech.iti0302.repository.employee.Employee;
 import ee.taltech.iti0302.repository.employee.EmployeeRepository;
+import ee.taltech.iti0302.repository.employee.EmployeeSpecifications;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,10 +48,14 @@ public class EmployeeService {
         employeeRepository.delete(employee);
     }
 
-    public List<EmployeeResponseDto> getEmployees() {
-        List<Employee> employees = employeeRepository.findAll();
+    public List<EmployeeResponseDto> getEmployees(Integer organizationId) {
+        if (organizationId == null) {
+            return employeeMapper.mapToDto(employeeRepository.findAll());
+        }
 
-        return employeeMapper.mapToDto(employees);
+        Specification<Employee> spec = EmployeeSpecifications.hasOrganizationId(organizationId);
+
+        return employeeMapper.mapToDto(employeeRepository.findAll(spec));
     }
 
     public void updateEmployee(Integer id, EmployeeResponseDto updates) {

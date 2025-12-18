@@ -5,7 +5,7 @@ import { jwtDecode } from "jwt-decode";
 
 const token = localStorage.getItem("user-token");
 if (!token) {
-  window.location.href = "/login";
+  globalThis.location.href = "/login";
 }
 
 const username = ref("");
@@ -30,7 +30,8 @@ const submitForm = async () => {
     message.value = "Employee request sent!";
     username.value = "";
   } catch (error) {
-    message.value = "Error creating employee request.";
+      console.error("Error creating employee request.", error)
+      message.value = "Error creating employee request.";
   } finally {
     loading.value = false;
   }
