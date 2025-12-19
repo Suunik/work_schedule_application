@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- Add name column -->
+    <changeSet id="2025-09-24-add-schedule-name" author="Martin Parts">
+        <addColumn tableName="schedule">
+            <column name="name" type="varchar(255)">
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <!-- Populate existing schedules -->
+    <changeSet id="2025-09-24-populate-schedule-name" author="Martin Parts">
+        <update tableName="schedule">
+            <column name="name" value="IT Department"/>
+            <where>organization_id = 1</where>
+        </update>
+
+        <update tableName="schedule">
+            <column name="name" value="HR Department"/>
+            <where>organization_id = 2</where>
+        </update>
+
+        <update tableName="schedule">
+            <column name="name" value="Finance Department"/>
+            <where>organization_id = 3</where>
+        </update>
+
+        <update tableName="schedule">
+            <column name="name" value="Operations Department"/>
+            <where>organization_id = 4</where>
+        </update>
+    </changeSet>
+
+</databaseChangeLog>
