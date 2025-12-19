@@ -1,5 +1,5 @@
 <script setup>
-import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut } from "lucide-vue-next";
+import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail } from "lucide-vue-next";
 import { jwtDecode } from "jwt-decode"
 import {computed} from "vue";
 
@@ -37,6 +37,13 @@ const role = computed(() => {
         <a href="/profile">
           <User class="icon" />
           <span class="label">Profile</span>
+        </a>
+      </li>
+
+      <li v-if="token && role === 'employee'">
+        <a href="/organization-requests">
+          <Mail class="icon"/>
+          <span class="label">Requests</span>
         </a>
       </li>
 
