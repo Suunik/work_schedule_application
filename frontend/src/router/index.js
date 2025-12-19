@@ -38,10 +38,15 @@ const router = createRouter({
       name: 'shifts',
       component: EmployeeShiftsView,
     },
-        {
+    {
       path: '/add-employee',
       name: 'add-employee',
       component: AddEmployeeView,
+    },
+    {
+      path: '/organization-requests',
+      name: 'organization-requests',
+      component: OrganizationRequestsView,
     },
   ],
 });
