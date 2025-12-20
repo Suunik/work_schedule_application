@@ -22,10 +22,10 @@ export function logOut() {
 }
 
 export function requireAuth(to, from, next) {
-  if (!isLoggedIn()) {
-    next("/login");
-  } else {
+  if (isLoggedIn()) {
     next();
+  } else {
+    next("/login");
   }
 }
 
@@ -37,10 +37,10 @@ export function requireOrganization(to, from, next) {
 
   const role = getRole();
 
-  if (role !== "organization") {
-    next("/");
-  } else {
+  if (role === "organization") {
     next();
+  } else {
+    next("/");
   }
 }
 

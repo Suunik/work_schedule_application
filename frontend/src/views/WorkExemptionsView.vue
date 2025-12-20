@@ -2,7 +2,7 @@
 import {ref, onMounted} from 'vue'
 import { useRoute} from "vue-router";
 import apiClient from '@/services/api';
-import Table from '@/components/Table.vue';
+import CustomTable from '@/components/Table.vue';
 import { formatDateTime } from '@/utils/formatters';
 
 const workExemptions = ref([])
@@ -48,10 +48,10 @@ const columns = [
 
 <template>
     <div class="employee-name">{{ employee?.name }} Exemptions</div>
-    <Table
+    <CustomTable
         :columns=columns
         :rows="workExemptions">
-    </Table>
+    </CustomTable>
 </template>
 
 <style scoped>
