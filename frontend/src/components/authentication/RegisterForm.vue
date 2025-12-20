@@ -32,7 +32,7 @@ const register = async () => {
 
     await apiClient.post(endpoints[props.activeTab], request)
     registerMessage.value = `${props.activeTab} registration successful`
-    window.location.reload()
+    globalThis.location.reload()
   } catch (err) {
     registerMessage.value = err.response?.data?.message || "Registration failed"
   }

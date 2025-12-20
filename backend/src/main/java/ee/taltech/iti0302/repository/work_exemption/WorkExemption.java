@@ -1,6 +1,6 @@
 package ee.taltech.iti0302.repository.work_exemption;
 
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,7 +18,7 @@ public class WorkExemption {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private Integer employeeId;
-    private LocalTime startTime;
-    private LocalTime endTime;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
     private String exemptionReason;
 }
