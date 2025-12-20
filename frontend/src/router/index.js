@@ -49,11 +49,6 @@ const router = createRouter({
       name: 'organization-requests',
       component: OrganizationRequestsView,
     },
-    {
-      path: '/add-work-exemption',
-      name: 'add-work-exemption',
-      component: AddWorkExemptionView,
-    },
   ],
 });
 
