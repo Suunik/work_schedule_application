@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -74,6 +75,15 @@ public class GlobalExceptionHandler {
 
         ErrorResponse error = new ErrorResponse(status, message);
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> handleAccessDeniedException(AccessDeniedException ex) {
+        int status = HttpStatus.FORBIDDEN.value();
+        String message = ex.getMessage();
+
+        ErrorResponse error = new ErrorResponse(status, message);
+        return new ResponseEntity<>(error, HttpStatus.FORBIDDEN);
     }
 
 }

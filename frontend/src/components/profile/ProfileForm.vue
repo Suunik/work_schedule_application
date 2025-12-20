@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import apiClient from "@/services/api";
-import { jwtDecode } from "jwt-decode";
+import {getDecodedToken} from "@/services/auth.js";
 
 // Destructure props for easier access
 const props = defineProps({
@@ -22,7 +22,7 @@ if (!token) {
   window.location.href = "/login";
 }
 
-const decoded = jwtDecode(token);
+const decoded = getDecodedToken()
 const id = decoded[idField];
 
 fields.forEach(f => {

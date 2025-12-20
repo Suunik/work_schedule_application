@@ -5,6 +5,7 @@ import java.util.List;
 import ee.taltech.iti0302.controller.employee.EmployeeResponseDto;
 import ee.taltech.iti0302.exception.EmployeeAlreadyHasRequest;
 import ee.taltech.iti0302.exception.EmployeeAlreadyInThisOrganization;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import ee.taltech.iti0302.controller.employee_organization_request.CreateEmployeeOrganizationRequestResponseDto;
@@ -25,7 +26,9 @@ public class EmployeeOrganizationRequestService {
     private final EmployeeOrganizationRequestMapper employeeOrganizationRequestMapper;
     private final EmployeeService employeeService;
 
-    public List<EmployeeOrganizationRequestResponseDto> getRequestsByEmployeeId(Integer id) {
+    public List<EmployeeOrganizationRequestResponseDto> getRequestsByEmployeeId(Integer id,
+                                                                                Authentication authentication) {
+        employeeService.checkOwner(id, authentication);
         List<EmployeeOrganizationRequest> requests = employeeOrganizationRequestRepository.findByEmployeeId(id);
 
         return employeeOrganizationRequestMapper.mapToDto(requests);
@@ -34,6 +37,7 @@ public class EmployeeOrganizationRequestService {
     public void createRequest(CreateEmployeeOrganizationRequestResponseDto request) {
         String employeeUsername = request.getEmployeeUsername();
         EmployeeResponseDto employee = employeeService.getEmployeeByUsername(employeeUsername);
+
         Integer employeeId = employee.getId();
         Integer organizationId = request.getOrganizationId();
         EmployeeOrganizationRequest foundRequest = employeeOrganizationRequestRepository
@@ -49,7 +53,6 @@ public class EmployeeOrganizationRequestService {
         }
 
         employeeOrganizationRequestRepository.save(employeeOrganizationRequestMapper.toEntity(request));
-
     }
 
     public void updateStatus(UpdateEmployeeOrganizationRequestResponseDto request) {
