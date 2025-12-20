@@ -1,12 +1,14 @@
 package ee.taltech.iti0302.controller.employee;
 
 import ee.taltech.iti0302.config.LoginResponse;
+import ee.taltech.iti0302.controller.work_exemption.WorkExemptionResponseDto;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import ee.taltech.iti0302.service.EmployeeService;
+import ee.taltech.iti0302.service.WorkExemptionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,6 +23,7 @@ import java.util.List;
 public class EmployeeController {
 
     private final EmployeeService employeeService;
+    private final WorkExemptionService workExemptionService;
 
     @Operation(
         summary = "Get an employee with the ID from the system.",
@@ -91,6 +94,15 @@ public class EmployeeController {
     @PostMapping("/public/login")
     public LoginResponse login(@RequestBody EmployeeLoginRequest request) {
         return employeeService.login(request);
+    }
+
+    @Operation(
+    summary = "Get a list of work exemptions with the employees ID.",
+    description = "Returns the every work exemption that is connected to the employees id."
+    )
+    @GetMapping("/{id}/work-exemptions")
+    public List<WorkExemptionResponseDto> getEmployeeWorkExemptions(@PathVariable("id") Integer id) {
+        return workExemptionService.getEmployeeWorkExemptions(id);
     }
 
 }

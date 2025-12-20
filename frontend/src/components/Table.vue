@@ -18,12 +18,31 @@ const props = defineProps({
       <tbody>
         <tr v-for="row in rows" :key="row.id">
           <td v-for="col in columns" :key="col.key">
+            <!-- Link -->
             <span v-if="col.link">
-              <router-link :to="col.link(row)" class="link">{{ col.linkLabel || 'View' }}</router-link>
+              <router-link
+                :to="col.link(row)"
+                class="link">
+                {{ col.linkLabel || 'View' }}
+              </router-link>
+            </span>
+
+            <!-- Action -->
+            <span v-else-if="col.action">
+              <button
+                class="link"
+                @click="col.action(row)">
+                {{ col.actionLabel || 'Action' }}
+              </button>
+            </span>
+            <!-- special datetime formating -->
+            <span v-else-if="col.format">
+              {{ col.format(row[col.key]) }}
             </span>
             <span v-else>
               {{ row[col.key] }}
             </span>
+
           </td>
         </tr>
       </tbody>
@@ -70,6 +89,20 @@ const props = defineProps({
 }
 
 .link:hover {
+  text-decoration: underline;
+}
+
+button.link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+button.link:hover {
+  color: var(--color-primary-dark);
   text-decoration: underline;
 }
 </style>

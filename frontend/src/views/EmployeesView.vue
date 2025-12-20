@@ -23,13 +23,19 @@ const columns = [
     label: 'Shifts', 
     link: (row) => `/shifts/${row.id}`,
     linkLabel: 'View Shifts'
+  },
+  { 
+    key: 'exemptions',
+    label: 'Exemptions', 
+    link: (row) => `/work-exemptions/${row.id}`,
+    linkLabel: 'View Exemptions'
   }
 ]
 </script>
 
 <template>
-  <Table
-  :columns=columns
-  :rows="employees">
+    <Table
+      :columns=columns
+      :rows="employees">
   </Table>
 </template>
