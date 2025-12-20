@@ -3,6 +3,7 @@ import { ref, onMounted} from "vue"
 import { useRoute} from "vue-router";
 import apiClient from "@/services/api";
 import Table from "@/components/Table.vue";
+import { formatDateTime } from '@/utils/formatters';
 
 const route = useRoute()
 const employeeId = route.params.id
@@ -37,16 +38,16 @@ onMounted(() => {
 
 const shiftColumns = [
   { key: 'scheduleId', label: 'Schedule' },
-  { key: 'startTime', label: 'Start Time' },
-  { key: 'endTime', label: 'End Time' },
+  { key: 'startTime', label: 'Start Time', format: formatDateTime },
+  { key: 'endTime', label: 'End Time', format: formatDateTime },
 ]
 </script>
 
 <template>
     <div class="employee-name">{{ employee.name }} Shifts</div>
     <Table
-    :columns=shiftColumns
-    :rows=shifts>
+      :columns=shiftColumns
+      :rows=shifts>
     </Table>
 </template>
 

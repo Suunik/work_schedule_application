@@ -1,10 +1,7 @@
 package ee.taltech.iti0302.controller.work_exemption;
 
-import java.util.List;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,15 +24,6 @@ import lombok.extern.slf4j.Slf4j;
 @Tag(name = "Work exemptions", description = "Work exemptions management APIs")
 public class WorkExemptionController {
     private final WorkExemptionService workExemptionService;
-
-    @Operation(
-    summary = "Get a list of work exemptions with the employees ID.",
-    description = "Returns the every work exemption that is connected to the employees id."
-    )
-    @GetMapping("/{id}")
-    public List<WorkExemptionResponseDto> getEmployeeWorkExemptions(@PathVariable("id") Integer id) {
-        return workExemptionService.getEmployeeWorkExemptions(id);
-    }
 
     @Operation(
     summary = "Register a work exemption into the system.",

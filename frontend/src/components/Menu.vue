@@ -1,5 +1,5 @@
 <script setup>
-import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, PlusCircle } from "lucide-vue-next";
+import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail, PlusCircle } from "lucide-vue-next";
 
 function logout() {
   localStorage.removeItem("user-token");
@@ -67,6 +67,13 @@ const token = localStorage.getItem("user-token")
         <a href="/add-work-exemption">
           <PlusCircle class="icon" />
           <span class="label">Add Exemption</span>
+        </a>
+      </li>
+
+      <li v-if="token">
+        <a href="/organization-requests">
+          <Mail class="icon" />
+          <span class="label">Requests</span>
         </a>
       </li>
 
