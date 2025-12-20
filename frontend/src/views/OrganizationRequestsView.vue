@@ -1,14 +1,14 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import apiClient from "@/services/api";
-import { jwtDecode } from "jwt-decode";
+import { getDecodedToken, getToken} from "@/services/auth.js";
 
-const token = localStorage.getItem("user-token");
+const token = getToken()
 if (!token) {
   window.location.href = "/login";
 }
 
-const decoded = jwtDecode(token);
+const decoded = getDecodedToken()
 const employeeId = decoded["userId"];
 
 const loading = ref(true);

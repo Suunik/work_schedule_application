@@ -1,6 +1,7 @@
 package ee.taltech.iti0302.exception;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -12,7 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<ErrorResponse> handleGeneric(RuntimeException ex) {
+    public ResponseEntity<ErrorResponse> handleGeneric() {
         int status = HttpStatus.INTERNAL_SERVER_ERROR.value();
         String message = "Something went wrong";
         log.error(message);
@@ -27,7 +28,7 @@ public class GlobalExceptionHandler {
         String message = ex.getBindingResult()
                 .getFieldErrors()
                 .stream()
-                .map(error -> error.getDefaultMessage())
+                .map(DefaultMessageSourceResolvable::getDefaultMessage)
                 .findFirst()
                 .orElse("Validation failed");
 
@@ -56,4 +57,23 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(status, message);
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
+
+    @ExceptionHandler(EmployeeAlreadyInThisOrganization.class)
+    public ResponseEntity<ErrorResponse> handleEmployeeAlreadyInThisOrganization(EmployeeAlreadyInThisOrganization ex) {
+        int status = HttpStatus.CONFLICT.value();
+        String message = ex.getMessage();
+
+        ErrorResponse error = new ErrorResponse(status, message);
+        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(EmployeeAlreadyHasRequest.class)
+    public ResponseEntity<ErrorResponse> handleEmployeeAlreadyHasRequest(EmployeeAlreadyHasRequest ex) {
+        int status = HttpStatus.CONFLICT.value();
+        String message = ex.getMessage();
+
+        ErrorResponse error = new ErrorResponse(status, message);
+        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+
 }

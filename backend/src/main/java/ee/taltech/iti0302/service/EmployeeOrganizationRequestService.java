@@ -2,6 +2,9 @@ package ee.taltech.iti0302.service;
 
 import java.util.List;
 
+import ee.taltech.iti0302.controller.employee.EmployeeResponseDto;
+import ee.taltech.iti0302.exception.EmployeeAlreadyHasRequest;
+import ee.taltech.iti0302.exception.EmployeeAlreadyInThisOrganization;
 import org.springframework.stereotype.Service;
 
 import ee.taltech.iti0302.controller.employee_organization_request.CreateEmployeeOrganizationRequestResponseDto;
@@ -20,6 +23,7 @@ import lombok.extern.slf4j.Slf4j;
 public class EmployeeOrganizationRequestService {
     private final EmployeeOrganizationRequestRepository employeeOrganizationRequestRepository;
     private final EmployeeOrganizationRequestMapper employeeOrganizationRequestMapper;
+    private final EmployeeService employeeService;
 
     public List<EmployeeOrganizationRequestResponseDto> getRequestsByEmployeeId(Integer id) {
         List<EmployeeOrganizationRequest> requests = employeeOrganizationRequestRepository.findByEmployeeId(id);
@@ -27,10 +31,25 @@ public class EmployeeOrganizationRequestService {
         return employeeOrganizationRequestMapper.mapToDto(requests);
     }
 
-    public boolean createRequest(CreateEmployeeOrganizationRequestResponseDto request) {
+    public void createRequest(CreateEmployeeOrganizationRequestResponseDto request) {
+        String employeeUsername = request.getEmployeeUsername();
+        EmployeeResponseDto employee = employeeService.getEmployeeByUsername(employeeUsername);
+        Integer employeeId = employee.getId();
+        Integer organizationId = request.getOrganizationId();
+        EmployeeOrganizationRequest foundRequest = employeeOrganizationRequestRepository
+                .findByEmployeeIdAndOrganizationId(employeeId, organizationId);
+
+        if (foundRequest != null && "pending".equals(foundRequest.getStatus())) {
+            throw new EmployeeAlreadyHasRequest(employeeUsername + " has already received a request.");
+        }
+
+        if (employee.getOrganizationId() != null &&
+                employee.getOrganizationId().equals(organizationId)) {
+            throw new EmployeeAlreadyInThisOrganization(employeeUsername + " is already in this organization.");
+        }
+
         employeeOrganizationRequestRepository.save(employeeOrganizationRequestMapper.toEntity(request));
 
-        return true;
     }
 
     public void updateStatus(UpdateEmployeeOrganizationRequestResponseDto request) {
