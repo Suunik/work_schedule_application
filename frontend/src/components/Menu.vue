@@ -36,6 +36,20 @@ const token = localStorage.getItem("user-token")
         </a>
       </li>
 
+      <li>
+        <a href="/organization-requests">
+          <Mail class="icon" />
+          <span class="label">Requests</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/add-work-exemption">
+          <PlusCircle class="icon" />
+          <span class="label">Add exemption</span>
+        </a>
+      </li>
+
       <li v-if="token">
         <a href="/employees">
           <Users class="icon" />
