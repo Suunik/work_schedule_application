@@ -4,7 +4,7 @@ import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail, PlusC
 function logout() {
   localStorage.removeItem("user-token");
   sessionStorage.clear()
-  window.location.href = "/login";
+  globalThis.location.href = "/login";
 }
 
 const token = localStorage.getItem("user-token")

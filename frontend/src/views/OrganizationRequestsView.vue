@@ -5,7 +5,7 @@ import { jwtDecode } from "jwt-decode";
 
 const token = localStorage.getItem("user-token");
 if (!token) {
-  window.location.href = "/login";
+  globalThis.location.href = "/login";
 }
 
 const decoded = jwtDecode(token);
