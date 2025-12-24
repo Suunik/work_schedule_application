@@ -1,7 +1,7 @@
 <script setup>
 import {ref, onMounted} from 'vue'
 import apiClient from '@/services/api';
-import Table from '@/components/Table.vue';
+import CustomTable from '@/components/Table.vue';
 
 const employees = ref([])
 
@@ -34,8 +34,8 @@ const columns = [
 </script>
 
 <template>
-    <Table
+    <CustomTable
       :columns=columns
       :rows="employees">
-  </Table>
+  </CustomTable>
 </template>

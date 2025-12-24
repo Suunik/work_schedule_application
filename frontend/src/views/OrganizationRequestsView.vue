@@ -5,7 +5,7 @@ import { getDecodedToken, getToken} from "@/services/auth.js";
 
 const token = getToken()
 if (!token) {
-  window.location.href = "/login";
+  globalThis.location.href = "/login";
 }
 
 const decoded = getDecodedToken()

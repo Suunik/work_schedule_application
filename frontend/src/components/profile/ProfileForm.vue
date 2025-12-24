@@ -19,7 +19,7 @@ const message = ref('');
 
 const token = localStorage.getItem("user-token");
 if (!token) {
-  window.location.href = "/login";
+  globalThis.location.href = "/login";
 }
 
 const decoded = getDecodedToken()
@@ -35,6 +35,7 @@ const fetchProfile = async () => {
     form.value = { ...form.value, ...response.data }; // merge to preserve keys
     original.value = { ...form.value };
   } catch (error) {
+    console.error("Failed to fetch data:", error)
     message.value = `Error fetching ${apiBase.slice(0, -1)} data.`;
   } finally {
     loading.value = false;
@@ -47,6 +48,7 @@ const updateProfile = async () => {
     message.value = "Profile updated successfully!";
     original.value = { ...form.value };
   } catch (error) {
+    console.error("Failed to update profile:", error)
     message.value = "Error updating profile.";
   }
 };
@@ -59,7 +61,7 @@ const resetForm = () => {
 const logOut = () => {
   localStorage.removeItem("user-token");
   sessionStorage.clear();
-  window.location.href = "/login";
+  globalThis.location.href = "/login";
 };
 
 onMounted(fetchProfile);

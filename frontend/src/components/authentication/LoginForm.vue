@@ -31,7 +31,7 @@ const login = async () => {
 
     loginMessage.value = `${props.activeTab} login successful`
     await router.push("/")
-    window.location.reload()
+    globalThis.location.reload()
   } catch (err) {
     loginMessage.value = err.response?.data?.message || "Login failed"
   }

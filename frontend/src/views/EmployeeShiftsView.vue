@@ -2,7 +2,7 @@
 import { ref, onMounted} from "vue"
 import { useRoute} from "vue-router";
 import apiClient from "@/services/api";
-import Table from "@/components/Table.vue";
+import CustomTable from "@/components/Table.vue";
 import { formatDateTime } from '@/utils/formatters';
 
 const route = useRoute()
@@ -26,6 +26,7 @@ const fetchData = async () => {
     employee.value = { ...employeeRes.data }
     shifts.value = [...shiftsRes.data]
   } catch (error) {
+    console.error("Failed to fetch data:", error)
     message.value = "Error fetching data."
   } finally {
     loading.value = false
@@ -45,10 +46,10 @@ const shiftColumns = [
 
 <template>
     <div class="employee-name">{{ employee.name }} Shifts</div>
-    <Table
+    <CustomTable
       :columns=shiftColumns
       :rows=shifts>
-    </Table>
+    </CustomTable>
 </template>
 
 <style scoped>
