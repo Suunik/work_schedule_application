@@ -2,7 +2,7 @@
 import {ref, onMounted} from 'vue'
 import { useRoute} from "vue-router";
 import apiClient from '@/services/api';
-import CustomTable from '@/components/Table.vue';
+import CustomTable from '@/components/CustomTable.vue';
 import { formatDateTime } from '@/utils/formatters';
 
 const workExemptions = ref([])

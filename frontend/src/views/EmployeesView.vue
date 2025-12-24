@@ -1,7 +1,7 @@
 <script setup>
 import {ref, onMounted} from 'vue'
 import apiClient from '@/services/api';
-import CustomTable from '@/components/Table.vue';
+import CustomTable from '@/components/CustomTable.vue';
 
 const employees = ref([])
 
