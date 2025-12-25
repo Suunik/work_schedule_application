@@ -3,7 +3,6 @@ package ee.taltech.iti0302.controller.employee_organization_request;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,9 +33,8 @@ public class EmployeeOrganizationRequestController {
         description = "Returns every the request with the given employees ID if any exists."
     )
     @GetMapping("/employees/{id}")
-    public List<EmployeeOrganizationRequestResponseDto> getRequestsByEmployeeId(@PathVariable("id") Integer id,
-                                                                                Authentication authentication) {
-        return employeeOrganizationRequestService.getRequestsByEmployeeId(id, authentication);
+    public List<EmployeeOrganizationRequestResponseDto> getRequestsByEmployeeId(@PathVariable("id") Integer id) {
+        return employeeOrganizationRequestService.getRequestsByEmployeeId(id);
     }
 
     @Operation(

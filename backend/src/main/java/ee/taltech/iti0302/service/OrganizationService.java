@@ -4,14 +4,12 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import ee.taltech.iti0302.config.AuthenticationCheck;
 import ee.taltech.iti0302.config.LoginResponse;
-import ee.taltech.iti0302.controller.employee.EmployeeResponseDto;
 import ee.taltech.iti0302.controller.organization.CreateOrganizationRequest;
 import ee.taltech.iti0302.controller.organization.OrganizationLoginRequest;
 import io.jsonwebtoken.Jwts;
 import jakarta.persistence.EntityNotFoundException;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -32,8 +30,8 @@ public class OrganizationService {
     
     private final OrganizationRepository organizationRepository;
     private final OrganizationMapper organizationMapper;
-    private final EmployeeService employeeService;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationCheck authenticationCheck;
     private final SecretKey key;
     private static final String ENTITYNOTFOUNDEXCEPTION = "Organization not found";
 
@@ -63,16 +61,16 @@ public class OrganizationService {
         return true;
     }
 
-    public void deleteOrganization(Integer id, Authentication authentication) {
-        checkOwner(id, authentication);
+    public void deleteOrganization(Integer id) {
+        authenticationCheck.checkAuthenticationForOrganizationEndpoints(id);
         Organization organization = organizationRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
 
         organizationRepository.delete(organization);
     }
 
-    public void updateOrganization(Integer id, OrganizationResponseDto updates, Authentication authentication) {
-        checkOwner(id, authentication);
+    public void updateOrganization(Integer id, OrganizationResponseDto updates) {
+        authenticationCheck.checkAuthenticationForOrganizationEndpoints(id);
         Organization organization = organizationRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         organizationMapper.updateEntityFromDto(updates, organization);
@@ -110,24 +108,4 @@ public class OrganizationService {
                 .orElseThrow(() -> new EntityExistsException(ENTITYNOTFOUNDEXCEPTION));
         return organizationMapper.mapToDto(organization);
     }
-
-    protected void checkOwner(Integer id, Authentication authentication) {
-        Organization loggedInOrganization = organizationRepository.findByName(authentication.getName())
-                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
-        Integer loggedInId = loggedInOrganization.getId();
-        if (!id.equals(loggedInId)) {
-            throw new AccessDeniedException("Access denied!");
-        }
-    }
-
-    protected void checkEmployeeInOrganization(Integer employeeId, Authentication authentication) {
-        EmployeeResponseDto employee = employeeService.getEmployee(employeeId);
-        Organization loggedInOrganization = organizationRepository.findByName(authentication.getName())
-                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
-        Integer loggedInId = loggedInOrganization.getId();
-        if (!employee.getId().equals(loggedInId)) {
-            throw new AccessDeniedException("Access denied!");
-        }
-    }
-    
 }

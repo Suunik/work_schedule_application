@@ -1,5 +1,6 @@
 package ee.taltech.iti0302.service;
 
+import ee.taltech.iti0302.config.AuthenticationCheck;
 import ee.taltech.iti0302.controller.employee.CreateEmployeeRequest;
 import ee.taltech.iti0302.controller.employee.EmployeeLoginRequest;
 import ee.taltech.iti0302.config.LoginResponse;
@@ -8,9 +9,6 @@ import jakarta.persistence.EntityNotFoundException;
 
 import org.mapstruct.Named;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -28,45 +26,45 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
-    private final OrganizationService organizationService;
     private final EmployeeMapper employeeMapper;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationCheck authenticationCheck;
     private final SecretKey key;
     private static final String ENTITYNOTFOUNDEXCEPTION = "Employee not found";
 
     public EmployeeResponseDto getEmployee(Integer id) {
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
+        authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
         
         return employeeMapper.mapToDto(employee);
     }
 
-    public void deleteEmployee(Integer id, Authentication authentication) {
-        checkOwner(id, authentication);
+    public void deleteEmployee(Integer id) {
+        authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         employeeRepository.delete(employee);
     }
 
-    public List<EmployeeResponseDto> getEmployees(Integer organizationId, Authentication authentication) {
+    public List<EmployeeResponseDto> getEmployees(Integer organizationId) {
         if (organizationId == null) {
             return employeeMapper.mapToDto(employeeRepository.findAll());
         }
-        organizationService.checkOwner(organizationId, authentication);
+        authenticationCheck.checkAuthenticationForOrganizationEndpoints(organizationId);
 
         Specification<Employee> spec = EmployeeSpecifications.hasOrganizationId(organizationId);
 
         return employeeMapper.mapToDto(employeeRepository.findAll(spec));
     }
 
-    public void updateEmployee(Integer id, EmployeeResponseDto updates, Authentication authentication) {
-        checkOwner(id, authentication);
+    public void updateEmployee(Integer id, EmployeeResponseDto updates) {
+        authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         updates.setPassword(passwordEncoder.encode(updates.getPassword()));
@@ -123,12 +121,5 @@ public class EmployeeService {
         return employeeRepository.findByUsername(username)
                 .orElseThrow(() -> new EntityExistsException(ENTITYNOTFOUNDEXCEPTION))
                 .getId();
-    }
-
-    protected void checkOwner(Integer id, Authentication authentication) {
-        Integer loggedInId = getEmployeeByUsername(authentication.getName()).getId();
-        if (!id.equals(loggedInId)) {
-            throw new AccessDeniedException("Access denied!");
-        }
     }
 }

@@ -68,8 +68,8 @@ public class OrganizationController {
     @ApiResponse(responseCode = "204", description = "Organization deleted successfully")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteOrganization(@PathVariable("id") Integer id, Authentication authentication) {
-        organizationService.deleteOrganization(id, authentication);
+    public void deleteOrganization(@PathVariable("id") Integer id) {
+        organizationService.deleteOrganization(id);
     }
 
     @Operation(
@@ -79,9 +79,8 @@ public class OrganizationController {
     @ApiResponse(responseCode = "204", description = "Organization updated successfully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void updateOrganization(@PathVariable("id") Integer id, @RequestBody OrganizationResponseDto organization,
-                                   Authentication authentication) {
-        organizationService.updateOrganization(id, organization, authentication);
+    public void updateOrganization(@PathVariable("id") Integer id, @RequestBody OrganizationResponseDto organization) {
+        organizationService.updateOrganization(id, organization);
     }
 
     @Operation(

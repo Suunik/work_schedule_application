@@ -39,9 +39,8 @@ public class EmployeeController {
         description = "Returns all employees, optionally filtered by organizationId"
     )
     @GetMapping
-    public List<EmployeeResponseDto> getEmployees(@RequestParam(required = false) Integer organizationId,
-                                                  Authentication authentication) {
-        return employeeService.getEmployees(organizationId, authentication);
+    public List<EmployeeResponseDto> getEmployees(@RequestParam(required = false) Integer organizationId) {
+        return employeeService.getEmployees(organizationId);
     }
 
     @Operation(
@@ -62,8 +61,8 @@ public class EmployeeController {
     @ApiResponse(responseCode = "204", description = "Employee deleted successfully")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteEmployee(@PathVariable("id") Integer id, Authentication authentication) {
-        employeeService.deleteEmployee(id, authentication);
+    public void deleteEmployee(@PathVariable("id") Integer id) {
+        employeeService.deleteEmployee(id);
     }
 
     @Operation(
@@ -73,9 +72,8 @@ public class EmployeeController {
     @ApiResponse(responseCode = "204", description = "Employee updated successfully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void updateEmployee(@PathVariable("id") Integer id, @RequestBody EmployeeResponseDto employee,
-                               Authentication authentication) {
-        employeeService.updateEmployee(id, employee, authentication);
+    public void updateEmployee(@PathVariable("id") Integer id, @RequestBody EmployeeResponseDto employee) {
+        employeeService.updateEmployee(id, employee);
     }
 
     @Operation(

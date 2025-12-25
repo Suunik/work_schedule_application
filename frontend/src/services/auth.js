@@ -13,7 +13,13 @@ export function getRole() {
   if (!token) return null;
 
   return jwtDecode(token)["role"];
+}
 
+export function getOrganizationId() {
+  const token = getToken();
+  if (!token) return null;
+
+  return jwtDecode(token)["organizationId"];
 }
 
 export function isLoggedIn() {
@@ -55,5 +61,6 @@ export default {
   logOut,
   requireAuth,
   requireOrganization,
-  getDecodedToken
+  getDecodedToken,
+  getOrganizationId
 };
