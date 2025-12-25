@@ -2,7 +2,7 @@
 import { ref, onMounted} from "vue"
 import { useRoute} from "vue-router";
 import apiClient from "@/services/api";
-import CustomCustomTable from "@/components/CustomTable.vue";
+import CustomTable from "@/components/CustomTable.vue";
 import { formatDateTime } from '@/utils/formatters';
 
 const route = useRoute()
@@ -46,10 +46,10 @@ const shiftColumns = [
 
 <template>
     <div class="employee-name">{{ employee.name }} Shifts</div>
-    <CustomCustomTable
+    <CustomTable
       :columns=shiftColumns
       :rows=shifts>
-    </CustomCustomTable>
+    </CustomTable>
 </template>
 
 <style scoped>

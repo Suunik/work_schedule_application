@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class AuthenticationCheck {
     private final EmployeeRepository employeeRepository;
+
     public void checkAuthenticationForEmployeeEndpoints(Integer id) {
         String role = SecurityUtils.getRole();
 

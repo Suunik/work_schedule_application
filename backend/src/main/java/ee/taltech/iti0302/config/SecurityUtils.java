@@ -1,13 +1,11 @@
 package ee.taltech.iti0302.config;
 
 import io.jsonwebtoken.Claims;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.UtilityClass;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 @UtilityClass
-@RequiredArgsConstructor
 public class SecurityUtils {
 
     public static Claims getClaims() {
