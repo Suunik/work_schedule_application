@@ -45,6 +45,7 @@ const router = createRouter({
       path: '/add-employee',
       name: 'add-employee',
       component: AddEmployeeView,
+      beforeEnter: requireOrganization
     },
     {
       path: '/organization-requests',

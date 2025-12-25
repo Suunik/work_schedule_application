@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import apiClient from "@/services/api";
-import {getDecodedToken} from "@/services/auth.js";
+import {getDecodedToken, getToken} from "@/services/auth.js";
 
 // Destructure props for easier access
 const props = defineProps({
@@ -17,7 +17,7 @@ const original = ref({});
 const loading = ref(true);
 const message = ref('');
 
-const token = localStorage.getItem("user-token");
+const token = getToken()
 if (!token) {
   globalThis.location.href = "/login";
 }
