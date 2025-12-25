@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import apiClient from "@/services/api";
-import {getDecodedToken, getToken} from "@/services/auth.js";
+import { getDecodedToken, getToken, logOut } from "@/services/auth.js";
 
 // Destructure props for easier access
 const props = defineProps({
@@ -56,12 +56,6 @@ const updateProfile = async () => {
 const resetForm = () => {
   form.value = { ...original.value };
   message.value = '';
-};
-
-const logOut = () => {
-  localStorage.removeItem("user-token");
-  sessionStorage.clear();
-  globalThis.location.href = "/login";
 };
 
 onMounted(fetchProfile);
