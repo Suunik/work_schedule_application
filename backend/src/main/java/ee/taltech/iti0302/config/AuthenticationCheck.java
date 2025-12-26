@@ -9,16 +9,18 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class AuthenticationCheck {
     private final EmployeeRepository employeeRepository;
+    private static final String EMPLOYEE = "employee";
+    private static final String ORGANIZATION = "organization";
 
-    public void checkAuthenticationForEmployeeEndpoints(Integer id) {
+    public void checkAuthenticationForEmployeeAndOrganizationEndpoints(Integer id) {
         String role = SecurityUtils.getRole();
 
-        if ("employee".equals(role)) {
+        if (EMPLOYEE.equals(role)) {
             Integer tokenId = SecurityUtils.getUserId();
             if (!id.equals(tokenId)) {
                 throw new AccessDeniedException("Access denied!");
             }
-        } else if ("organization".equals(role)) {
+        } else if (ORGANIZATION.equals(role)) {
             Integer organizationId = SecurityUtils.getOrganizationId();
             boolean belongsToOrganization = employeeRepository.existsByIdAndOrganizationId(id, organizationId);
             if (!belongsToOrganization) {
@@ -32,11 +34,24 @@ public class AuthenticationCheck {
     public void checkAuthenticationForOrganizationEndpoints(Integer id) {
         String role = SecurityUtils.getRole();
 
-        if ("employee".equals(role)) {
+        if (EMPLOYEE.equals(role)) {
             throw new AccessDeniedException("Access denied!");
-        } else if ("organization".equals(role)) {
+        } else if (ORGANIZATION.equals(role)) {
             Integer loggedInOrganizationId = SecurityUtils.getOrganizationId();
             if (!id.equals(loggedInOrganizationId)) {
+                throw new AccessDeniedException("Access denied!");
+            }
+        }
+    }
+
+    public void checkAuthenticationForEmployeeEndpoints(Integer id) {
+        String role = SecurityUtils.getRole();
+
+        if (ORGANIZATION.equals(role)) {
+            throw new AccessDeniedException("Access denied!");
+        } else if (EMPLOYEE.equals(role)) {
+            Integer loggedInEmployeeId = SecurityUtils.getUserId();
+            if (!id.equals(loggedInEmployeeId)) {
                 throw new AccessDeniedException("Access denied!");
             }
         }

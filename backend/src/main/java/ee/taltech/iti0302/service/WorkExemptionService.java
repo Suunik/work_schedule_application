@@ -22,14 +22,14 @@ public class WorkExemptionService {
     private static final String ENTITYNOTFOUNDEXCEPTION = "Work exemption not found";
 
     public List<WorkExemptionResponseDto> getEmployeeWorkExemptions(Integer id) {
-        authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(id);
         List<WorkExemption> workExemptions = workExemptionRepository.findByEmployeeId(id);
 
         return workExemptionMapper.mapToDto(workExemptions);
     }
 
     public boolean postWorkExemption(WorkExemptionResponseDto request) {
-        authenticationCheck.checkAuthenticationForEmployeeEndpoints(request.getEmployeeId());
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(request.getEmployeeId());
         WorkExemption workExemption = workExemptionMapper.toEntity(request);
         workExemptionRepository.save(workExemption);
 
@@ -39,7 +39,7 @@ public class WorkExemptionService {
     public void deleteWorkExemption(Integer id) {
         WorkExemption workExemption = workExemptionRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
-        authenticationCheck.checkAuthenticationForEmployeeEndpoints(workExemption.getEmployeeId());
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(workExemption.getEmployeeId());
         workExemptionRepository.delete(workExemption);
     }
 
@@ -47,7 +47,7 @@ public class WorkExemptionService {
         WorkExemption workExemption = workExemptionRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
 
-        authenticationCheck.checkAuthenticationForEmployeeEndpoints(workExemption.getEmployeeId());
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(workExemption.getEmployeeId());
         workExemptionMapper.updateEntityFromDto(updates, workExemption);
         workExemptionRepository.save(workExemption);
     }

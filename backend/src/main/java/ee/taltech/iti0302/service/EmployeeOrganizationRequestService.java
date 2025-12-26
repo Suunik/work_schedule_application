@@ -28,7 +28,7 @@ public class EmployeeOrganizationRequestService {
     private final AuthenticationCheck authenticationCheck;
 
     public List<EmployeeOrganizationRequestResponseDto> getRequestsByEmployeeId(Integer id) {
-        authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(id);
         List<EmployeeOrganizationRequest> requests = employeeOrganizationRequestRepository.findByEmployeeId(id);
 
         return employeeOrganizationRequestMapper.mapToDto(requests);

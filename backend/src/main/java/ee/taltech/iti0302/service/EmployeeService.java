@@ -40,7 +40,7 @@ public class EmployeeService {
     public EmployeeResponseDto getEmployee(Integer id) {
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
-        authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(id);
         
         return employeeMapper.mapToDto(employee);
     }
@@ -67,7 +67,12 @@ public class EmployeeService {
         authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
-        updates.setPassword(passwordEncoder.encode(updates.getPassword()));
+
+        if (updates.getPassword() != null && !updates.getPassword().isBlank()) {
+            updates.setPassword(passwordEncoder.encode(updates.getPassword()));
+        } else {
+            updates.setPassword(employee.getPassword());
+        }
 
         employeeMapper.updateEntityFromDto(updates, employee);
         employeeRepository.save(employee);
