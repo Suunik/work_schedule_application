@@ -72,7 +72,7 @@ public class EmployeeController {
     @ApiResponse(responseCode = "204", description = "Employee updated successfully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void updateEmployee(@PathVariable("id") Integer id, @RequestBody EmployeeResponseDto employee) {
+    public void updateEmployee(@PathVariable("id") Integer id, @Valid @RequestBody EmployeeUpdateDto employee) {
         employeeService.updateEmployee(id, employee);
     }
 

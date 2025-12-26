@@ -10,6 +10,7 @@ const props = defineProps({
 const loginUsername = ref("")
 const loginName = ref("")
 const loginPassword = ref("")
+const showPassword = ref(false)
 const loginMessage = ref("")
 
 const endpoints = {
@@ -48,7 +49,6 @@ const login = async () => {
       <template v-else>
         <input type="text" v-model="loginName" placeholder="Organization name" required />
       </template>
-
       <input type="password" v-model="loginPassword" placeholder="Password" required />
 
       <button type="submit">Login</button>

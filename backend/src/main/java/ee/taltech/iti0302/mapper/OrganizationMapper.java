@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import ee.taltech.iti0302.controller.organization.CreateOrganizationRequest;
+import ee.taltech.iti0302.controller.organization.OrganizationUpdateDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -24,5 +25,6 @@ public interface OrganizationMapper {
     Organization toEntity(CreateOrganizationRequest request);
 
     @Mapping(target = "id", ignore = true)
-    void updateEntityFromDto(OrganizationResponseDto dto, @MappingTarget Organization entity);
+    @Mapping(target = "password", ignore = true)
+    void updateEntityFromDto(OrganizationUpdateDto dto, @MappingTarget Organization entity);
 }

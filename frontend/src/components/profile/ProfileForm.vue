@@ -16,6 +16,7 @@ const form = ref({});
 const original = ref({});
 const loading = ref(true);
 const message = ref('');
+const passwordConfirm = ref("")
 
 const token = getToken()
 if (!token) {
@@ -33,6 +34,10 @@ const fetchProfile = async () => {
   try {
     const response = await apiClient.get(`/${apiBase}/me`);
     form.value = { ...form.value, ...response.data }; // merge to preserve keys
+    Object.assign(form.value, {
+      ...response,
+      password: ""
+    });
     original.value = { ...form.value };
   } catch (error) {
     console.error("Failed to fetch data:", error)
@@ -44,12 +49,17 @@ const fetchProfile = async () => {
 
 const updateProfile = async () => {
   try {
+    if (!form.value.password) delete form.value.password;
+    if (form.value.password !== passwordConfirm.value) {
+      message.value = "Passwords must be the same"
+      return
+    }
     await apiClient.patch(`/${apiBase}/${id}`, form.value);
     message.value = "Profile updated successfully!";
     original.value = { ...form.value };
   } catch (error) {
     console.error("Failed to update profile:", error)
-    message.value = "Error updating profile.";
+    message.value = error.response.data.message;
   }
 };
 
@@ -70,6 +80,16 @@ onMounted(fetchProfile);
           v-model="form[field.key]"
           :type="field.type || 'text'"
           :id="field.key"
+          :disabled="field.disabled || false"
+        />
+      </div>
+      <div class="form-group" v-if="form.password">
+        <label :for="'passwordConfirm'">Retype password:</label>
+        <input
+            type="password"
+            id="passwordConfirm"
+            v-model="passwordConfirm"
+            required
         />
       </div>
 
