@@ -107,10 +107,4 @@ public class OrganizationService {
                 .signWith(key)
                 .compact();
     }
-
-    public OrganizationResponseDto getOrganizationByName(String name) {
-        Organization organization = organizationRepository.findByName(name)
-                .orElseThrow(() -> new EntityExistsException(ENTITYNOTFOUNDEXCEPTION));
-        return organizationMapper.mapToDto(organization);
-    }
 }
