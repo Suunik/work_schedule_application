@@ -1,10 +1,10 @@
 package ee.taltech.iti0302.controller.employee;
 
 import ee.taltech.iti0302.config.LoginResponse;
+import ee.taltech.iti0302.config.SecurityUtils;
 import ee.taltech.iti0302.controller.work_exemption.WorkExemptionResponseDto;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import ee.taltech.iti0302.service.EmployeeService;
@@ -81,9 +81,9 @@ public class EmployeeController {
     description = "Return the logged in employees data."
     )
     @GetMapping("/me")
-    public EmployeeResponseDto getCurrentEmployee(Authentication authentication) {
-        String username = authentication.getName();
-        return employeeService.getEmployeeByUsername(username);
+    public EmployeeResponseDto getCurrentEmployee() {
+        Integer id = SecurityUtils.getUserId();
+        return employeeService.getEmployee(id);
     }
 
     @Operation(

@@ -38,6 +38,7 @@ const fetchProfile = async () => {
       ...response,
       password: ""
     });
+
     original.value = { ...form.value };
   } catch (error) {
     console.error("Failed to fetch data:", error)
@@ -49,17 +50,20 @@ const fetchProfile = async () => {
 
 const updateProfile = async () => {
   try {
-    if (!form.value.password) delete form.value.password;
-    if (form.value.password !== passwordConfirm.value) {
+    const payload = { ...form.value }
+    if (!payload.password) delete payload.password;
+    if (payload.password !== passwordConfirm.value && payload.password) {
       message.value = "Passwords must be the same"
       return
     }
-    await apiClient.patch(`/${apiBase}/${id}`, form.value);
+    await apiClient.patch(`/${apiBase}/${id}`, payload);
     message.value = "Profile updated successfully!";
     original.value = { ...form.value };
+    globalThis.location.reload()
   } catch (error) {
     console.error("Failed to update profile:", error)
-    message.value = error.response.data.message;
+    message.value = error.response?.data?.message ||
+        `Failed to update ${apiBase.slice(0, -1)}.`;
   }
 };
 
