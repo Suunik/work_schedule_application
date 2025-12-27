@@ -33,11 +33,11 @@ fields.forEach(f => {
 const fetchProfile = async () => {
   try {
     const response = await apiClient.get(`/${apiBase}/me`);
-    form.value = { ...form.value, ...response.data }; // merge to preserve keys
-    Object.assign(form.value, {
-      ...response,
+    form.value = {
+      ...form.value,
+      ...response.data,
       password: ""
-    });
+    }; // merge to preserve keys
 
     original.value = { ...form.value };
   } catch (error) {
