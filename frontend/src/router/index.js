@@ -10,6 +10,7 @@ import AddWorkExemptionView from '@/views/AddWorkExemptionView.vue';
 import WorkExemptionsView from '@/views/WorkExemptionsView.vue';
 
 import auth, {requireOrganization} from "@/services/auth";
+import CalendarView from "@/views/CalendarView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -30,6 +31,11 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       component: AuthView
+    },
+    {
+      path: '/calendar',
+      name: 'calendar',
+      component: CalendarView
     },
     {
       path: '/profile',
