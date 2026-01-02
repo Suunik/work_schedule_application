@@ -1,6 +1,6 @@
 import apiClient from "@/services/api.js";
 
-export async function fetchCalendarEvents(employeeId, info) {
+export async function fetchCalendarEvents(employeeId) {
     const [shiftsRes, exemptionsRes] = await Promise.all([
         apiClient.get(`/shifts/employees/${employeeId}`),
         apiClient.get(`/employees/${employeeId}/work-exemptions`)
@@ -19,6 +19,7 @@ function mapShift(shift) {
         title: 'Shift',
         start: shift.startTime,
         end: shift.endTime,
+        color: "#1f3698",
         extendedProps: {
             type: 'SHIFT',
             employeeId: shift.employeeId,
@@ -32,6 +33,7 @@ function mapExemption(ex) {
         title: ex.exemptionReason,
         start: ex.startTime,
         end: ex.endTime,
+        color: "#e02525",
         extendedProps: {
             type: 'EXEMPTION',
             employeeId: ex.employeeId,

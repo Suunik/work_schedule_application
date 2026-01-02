@@ -2,6 +2,7 @@
 import FullCalendar from '@fullcalendar/vue3'
 import timeGridPlugin from '@fullcalendar/timegrid'
 import dayGridPlugin from '@fullcalendar/daygrid'
+import '@fullcalendar/core/locales-all.js'
 
 import { fetchCalendarEvents } from '@/services/calendarService'
 import { getDecodedToken } from "@/services/auth.js";
@@ -20,10 +21,21 @@ async function loadEvents(info, success, failure) {
 const calendarOptions = {
   plugins: [timeGridPlugin, dayGridPlugin],
   initialView: 'timeGridWeek',
+  locale: "en-GB",
   headerToolbar: {
-    left: 'today',
-    center: 'title',
-    right: 'prev,next',
+    right: 'timeGridWeek,dayGridMonth today,prev,next',
+  },
+
+  slotLabelFormat: {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  },
+
+  eventTimeFormat: {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
   },
 
   height: 700,
@@ -31,7 +43,8 @@ const calendarOptions = {
 
   scrollTime: '08:00:00',
   nowIndicator: true,
-  events: loadEvents
+  events: loadEvents,
+  firstDay: 1
 }
 </script>
 
