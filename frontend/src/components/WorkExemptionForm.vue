@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue';
 import apiClient from '@/services/api';
 import { getDecodedToken } from "@/services/auth.js";
+import "@/assets/formGroup.css"
 
 const props = defineProps({
   variant: { type: String, required: true }
@@ -120,83 +121,6 @@ const submitForm = async () => {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.form-group label {
-  margin-bottom: 0.5rem;
-}
-
-.form-group input {
-  padding: 0.5rem;
-  border-radius: 5px;
-  border: none;
-  background-color: var(--color-bg-hover);
-  color: var(--color-primary);
-  font-size: 0.9rem;
-}
-
-.form-group input:focus {
-  outline: 2px solid var(--color-primary);
-}
-
-.form-group select {
-  padding: 0.5rem;
-  border-radius: 5px;
-  border: none;
-  background-color: var(--color-bg-hover);
-  color: var(--color-primary);
-  font-size: 0.9rem;
-  line-height: 1.2;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  padding-right: 1.5rem; /* space for arrow */
-  background-repeat: no-repeat;
-  background-position: right 0.5rem center;
-  background-size: 0.65rem auto;
-  transition: outline 0.2s ease, background-color 0.2s ease;
-}
-
-.form-group select:focus {
-  outline: 2px solid var(--color-primary);
-  background-color: var(--color-bg-hover);
-}
-
-.form-group select:hover {
-  cursor: pointer;
-}
-
-.form-group option {
-  background-color: var(--color-bg-dark);
-  color: var(--color-primary);
-  padding: 0.5rem;
-}
-
-/* Form buttons */
-.form-actions {
-  display: flex;
-  justify-content: space-between;
-}
-
-.form-actions button {
-  flex: 1;
-  padding: 0.5rem;
-  border-radius: 5px;
-  border: none;
-  background-color: var(--color-bg-hover);
-  color: var(--color-primary);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  font-size: 0.9rem;
-}
-
-.form-actions button:hover {
-  background-color: var(--color-button-hover);
 }
 
 /* Message below form */
