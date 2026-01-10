@@ -3,7 +3,7 @@ package ee.taltech.iti0302.service;
 import ee.taltech.iti0302.config.AuthenticationCheck;
 import ee.taltech.iti0302.controller.shift.ShiftResponseDto;
 import ee.taltech.iti0302.exception.EntityExistsException;
-import ee.taltech.iti0302.exception.ShiftTimeException;
+import ee.taltech.iti0302.exception.TimeException;
 import ee.taltech.iti0302.mapper.ShiftMapper;
 import ee.taltech.iti0302.repository.schedule.Schedule;
 import ee.taltech.iti0302.repository.schedule.ScheduleRepository;
@@ -52,11 +52,11 @@ public class ShiftService {
         LocalDateTime scheduleEnd = schedule.getEndTime();
 
         if (shiftStart.isBefore(scheduleStart) || shiftEnd.isAfter(scheduleEnd)) {
-            throw new ShiftTimeException("Shift time must be within the schedule's time range");
+            throw new TimeException("Shift time must be within the schedule's time range");
         }
 
         if (!shiftEnd.isAfter(shiftStart)) {
-            throw new ShiftTimeException("Shift end time must be after start time");
+            throw new TimeException("Shift end time must be after start time");
         }
 
         Specification<Shift> spec = ShiftSpecifications.hasEmployeeId(shiftResponseDto.getEmployeeId())
@@ -66,7 +66,7 @@ public class ShiftService {
         boolean overlapExists = shiftRepository.count(spec) > 0;
 
         if (overlapExists) {
-            throw new ShiftTimeException("Employee already has a shift during this time");
+            throw new TimeException("Employee already has a shift during this time");
         }
 
         shiftRepository.save(shiftMapper.toEntity(shiftResponseDto));

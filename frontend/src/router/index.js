@@ -12,6 +12,7 @@ import WorkExemptionsView from '@/views/WorkExemptionsView.vue';
 import auth, {requireOrganization} from "@/services/auth";
 import CalendarView from "@/views/CalendarView.vue";
 import AddShiftView from '@/views/AddShiftView.vue';
+import AddScheduleView from '@/views/AddScheduleView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -63,6 +64,12 @@ const router = createRouter({
       path: '/add-work-exemption',
       name: 'add-work-exemption',
       component: AddWorkExemptionView,
+    },
+        {
+      path: '/add-schedule',
+      name: 'add-schedule',
+      component: AddScheduleView,
+      beforeEnter: requireOrganization
     },
     {
       path: '/add-shift',

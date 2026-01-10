@@ -1,5 +1,5 @@
 <script setup>
-import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail, PlusCircle, Clock } from "lucide-vue-next";
+import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail, PlusCircle, Clock, ClipboardList } from "lucide-vue-next";
 import { logOut, getToken, getRole } from "@/services/auth.js";
 
 const token = getToken()
@@ -35,6 +35,13 @@ const role = getRole()
         <a href="/add-shift">
           <Clock class="icon" />
           <span class="label">Add Shift</span>
+        </a>
+      </li>
+
+      <li v-if="token && role === 'organization'">
+        <a href="/add-schedule">
+          <ClipboardList class="icon" />
+          <span class="label">Add Schedule</span>
         </a>
       </li>
 
