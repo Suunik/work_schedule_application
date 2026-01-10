@@ -18,5 +18,12 @@ public class ShiftSpecifications {
         return (root, query, cb) ->
             cb.greaterThan(root.get("startTime"), LocalDateTime.now());
     }
-}
 
+    public static Specification<Shift> overlaps(LocalDateTime start, LocalDateTime end) {
+        return (root, query, cb) ->
+                cb.and(
+                    cb.lessThan(root.get("startTime"), end),
+                    cb.greaterThan(root.get("endTime"), start)
+                );
+    }
+}

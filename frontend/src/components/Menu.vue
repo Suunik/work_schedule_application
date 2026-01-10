@@ -1,5 +1,5 @@
 <script setup>
-import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail, PlusCircle } from "lucide-vue-next";
+import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail, PlusCircle, Clock } from "lucide-vue-next";
 import { logOut, getToken, getRole } from "@/services/auth.js";
 
 const token = getToken()
@@ -9,6 +9,14 @@ const role = getRole()
 <template>
   <aside class="menu">
     <ul>
+
+      <li>
+        <a href="/">
+          <Home class="icon"/>
+          <span class="label">Home</span>
+        </a>
+      </li>
+
       <li v-if="!token">
         <a href="/login">
           <LogIn class="icon" />
@@ -23,24 +31,10 @@ const role = getRole()
         </a>
       </li>
 
-      <li>
-        <a href="/">
-          <Home class="icon"/>
-          <span class="label">Home</span>
-        </a>
-      </li>
-
-      <li v-if="token">
-        <a href="/profile">
-          <User class="icon" />
-          <span class="label">Profile</span>
-        </a>
-      </li>
-
-      <li v-if="token && role === 'employee'">
-        <a href="/organization-requests">
-          <Mail class="icon" />
-          <span class="label">Requests</span>
+      <li v-if="token && role === 'organization'">
+        <a href="/add-shift">
+          <Clock class="icon" />
+          <span class="label">Add Shift</span>
         </a>
       </li>
 
@@ -58,17 +52,31 @@ const role = getRole()
         </a>
       </li>
 
-      <li>
-        <a href="/about">
-           <Info class="icon" />
-          <span class="label">About</span>
-        </a>
-      </li>
-
       <li v-if="token && role === 'organization'">
         <a href="/add-employee">
           <UserPlus class="icon" />
           <span class="label">Add Employee</span>
+        </a>
+      </li>
+
+      <li v-if="token">
+        <a href="/profile">
+          <User class="icon" />
+          <span class="label">Profile</span>
+        </a>
+      </li>
+
+      <li v-if="token && role === 'employee'">
+        <a href="/organization-requests">
+          <Mail class="icon" />
+          <span class="label">Requests</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/about">
+           <Info class="icon" />
+          <span class="label">About</span>
         </a>
       </li>
 
