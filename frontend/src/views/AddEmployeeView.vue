@@ -1,9 +1,9 @@
 <script setup>
 import { ref } from "vue";
 import apiClient from "@/services/api";
-import { jwtDecode } from "jwt-decode";
+import { getDecodedToken, getToken} from "@/services/auth.js";
 
-const token = localStorage.getItem("user-token");
+const token = getToken()
 if (!token) {
   globalThis.location.href = "/login";
 }
@@ -16,7 +16,7 @@ const submitForm = async () => {
   loading.value = true;
   message.value = "";
 
-  const decoded = jwtDecode(token);
+  const decoded = getDecodedToken()
   const idField = "organizationId";
   const organizationId = decoded[idField];
 
@@ -31,7 +31,7 @@ const submitForm = async () => {
     username.value = "";
   } catch (error) {
       console.error("Error creating employee request.", error)
-      message.value = "Error creating employee request.";
+      message.value = error.response?.data?.message
   } finally {
     loading.value = false;
   }

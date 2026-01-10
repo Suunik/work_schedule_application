@@ -8,5 +8,6 @@ import java.util.Optional;
 public interface EmployeeRepository extends JpaRepository<Employee, Integer>, JpaSpecificationExecutor<Employee> {
     Optional<Employee> findByUsername(String username);
     Optional<Employee> findById(Integer id);
+    boolean existsByIdAndOrganizationId(Integer id, Integer organizationId);
 
 }

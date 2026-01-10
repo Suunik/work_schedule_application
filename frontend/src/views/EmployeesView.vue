@@ -2,11 +2,17 @@
 import {ref, onMounted} from 'vue'
 import apiClient from '@/services/api';
 import CustomTable from '@/components/CustomTable.vue';
+import { getOrganizationId } from "@/services/auth.js";
 
 const employees = ref([])
+const organizationId = getOrganizationId()
 
 const fetchEmployees = async () => {
-    const response = await apiClient.get("/employees")
+    const response = await apiClient.get("/employees", {
+      params: {
+        organizationId
+      }
+    })
     employees.value = response.data
 }
 

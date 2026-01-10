@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import apiClient from '@/services/api';
-import { jwtDecode } from 'jwt-decode';
+import { getDecodedToken } from "@/services/auth.js";
 
 const props = defineProps({
   variant: { type: String, required: true }
@@ -19,8 +19,7 @@ const form = ref({
 const employees = ref([]);
 const message = ref('');
 
-const token = localStorage.getItem('user-token');
-const decoded = jwtDecode(token);
+const decoded = getDecodedToken()
 
 onMounted(async () => {
   if (isOrganizationView) {

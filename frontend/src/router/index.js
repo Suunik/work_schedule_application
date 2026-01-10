@@ -9,7 +9,7 @@ import OrganizationRequestsView from '@/views/OrganizationRequestsView.vue';
 import AddWorkExemptionView from '@/views/AddWorkExemptionView.vue';
 import WorkExemptionsView from '@/views/WorkExemptionsView.vue';
 
-import auth from "@/services/auth";
+import auth, {requireOrganization} from "@/services/auth";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -24,6 +24,7 @@ const router = createRouter({
       path: '/employees',
       name: 'employees',
       component: EmployeesView,
+      beforeEnter: requireOrganization
     },
     {
       path: '/login',
@@ -44,6 +45,7 @@ const router = createRouter({
       path: '/add-employee',
       name: 'add-employee',
       component: AddEmployeeView,
+      beforeEnter: requireOrganization
     },
     {
       path: '/organization-requests',

@@ -1,5 +1,6 @@
 package ee.taltech.iti0302.service;
 
+import ee.taltech.iti0302.config.AuthenticationCheck;
 import ee.taltech.iti0302.controller.employee.CreateEmployeeRequest;
 import ee.taltech.iti0302.controller.employee.EmployeeLoginRequest;
 import ee.taltech.iti0302.config.LoginResponse;
@@ -32,17 +33,20 @@ public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EmployeeMapper employeeMapper;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationCheck authenticationCheck;
     private final SecretKey key;
     private static final String ENTITYNOTFOUNDEXCEPTION = "Employee not found";
 
     public EmployeeResponseDto getEmployee(Integer id) {
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(id);
         
         return employeeMapper.mapToDto(employee);
     }
 
     public void deleteEmployee(Integer id) {
+        authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         employeeRepository.delete(employee);
@@ -52,6 +56,7 @@ public class EmployeeService {
         if (organizationId == null) {
             return employeeMapper.mapToDto(employeeRepository.findAll());
         }
+        authenticationCheck.checkAuthenticationForOrganizationEndpoints(organizationId);
 
         Specification<Employee> spec = EmployeeSpecifications.hasOrganizationId(organizationId);
 
@@ -59,9 +64,15 @@ public class EmployeeService {
     }
 
     public void updateEmployee(Integer id, EmployeeResponseDto updates) {
+        authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
-        employee.setPassword(passwordEncoder.encode(updates.getPassword()));
+
+        if (updates.getPassword() != null && !updates.getPassword().isBlank()) {
+            updates.setPassword(passwordEncoder.encode(updates.getPassword()));
+        } else {
+            updates.setPassword(employee.getPassword());
+        }
 
         employeeMapper.updateEntityFromDto(updates, employee);
         employeeRepository.save(employee);

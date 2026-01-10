@@ -4,12 +4,22 @@ export function getToken() {
   return localStorage.getItem("user-token");
 }
 
+export function getDecodedToken() {
+  return jwtDecode(getToken())
+}
+
 export function getRole() {
   const token = getToken();
   if (!token) return null;
 
   return jwtDecode(token)["role"];
+}
 
+export function getOrganizationId() {
+  const token = getToken();
+  if (!token) return null;
+
+  return jwtDecode(token)["organizationId"];
 }
 
 export function isLoggedIn() {
@@ -18,7 +28,8 @@ export function isLoggedIn() {
 
 export function logOut() {
   localStorage.removeItem("user-token");
-  sessionStorage.clear();
+  sessionStorage.clear()
+  globalThis.location.href = "/login";
 }
 
 export function requireAuth(to, from, next) {
@@ -49,5 +60,7 @@ export default {
   isLoggedIn,
   logOut,
   requireAuth,
-  requireOrganization
+  requireOrganization,
+  getDecodedToken,
+  getOrganizationId
 };

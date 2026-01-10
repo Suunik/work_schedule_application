@@ -1,10 +1,8 @@
 <script setup>
 import WorkExemptionForm from '@/components/WorkExemptionForm.vue';
-import { jwtDecode } from 'jwt-decode';
+import { getRole } from "@/services/auth.js";
 
-const token = localStorage.getItem('user-token');
-const decoded = jwtDecode(token);
-const role = decoded['role'];
+const role = getRole()
 </script>
 
 <template>

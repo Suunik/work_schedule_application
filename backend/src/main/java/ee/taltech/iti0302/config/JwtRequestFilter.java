@@ -46,9 +46,12 @@ public class JwtRequestFilter extends OncePerRequestFilter {
     }
 
     private Authentication buildAuthToken(Claims tokenBody) {
-        return new UsernamePasswordAuthenticationToken(
-                tokenBody.getSubject(), null, List.of(new SimpleGrantedAuthority(String.valueOf(tokenBody.get("role"))))
+        UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
+                tokenBody.getSubject(), null,
+                List.of(new SimpleGrantedAuthority(String.valueOf(tokenBody.get("role"))))
         );
+        auth.setDetails(tokenBody);
+        return auth;
     }
 
     private Claims parseToken(String token) {

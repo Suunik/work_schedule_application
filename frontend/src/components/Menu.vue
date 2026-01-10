@@ -1,13 +1,9 @@
 <script setup>
 import { Home, Users, Calendar, Info, LogIn, User, UserPlus, LogOut, Mail, PlusCircle } from "lucide-vue-next";
+import { logOut, getToken, getRole } from "@/services/auth.js";
 
-function logout() {
-  localStorage.removeItem("user-token");
-  sessionStorage.clear()
-  globalThis.location.href = "/login";
-}
-
-const token = localStorage.getItem("user-token")
+const token = getToken()
+const role = getRole()
 </script>
 
 <template>
@@ -17,6 +13,13 @@ const token = localStorage.getItem("user-token")
         <a href="/login">
           <LogIn class="icon" />
           <span class="label">Log in</span>
+        </a>
+      </li>
+
+      <li v-if="token">
+        <a href="/calendar">
+          <Calendar class="icon" />
+          <span class="label">Calendar</span>
         </a>
       </li>
 
@@ -34,17 +37,24 @@ const token = localStorage.getItem("user-token")
         </a>
       </li>
 
-      <li v-if="token">
-        <a href="/employees">
-          <Users class="icon" />
-          <span class="label">Employees</span>
+      <li v-if="token && role === 'employee'">
+        <a href="/organization-requests">
+          <Mail class="icon" />
+          <span class="label">Requests</span>
         </a>
       </li>
 
       <li v-if="token">
-        <a href="/calendar">
-          <Calendar class="icon" />
-          <span class="label">Calendar</span>
+        <a href="/add-work-exemption">
+          <PlusCircle class="icon" />
+          <span class="label">Add exemption</span>
+        </a>
+      </li>
+
+      <li v-if="token && role === 'organization'">
+        <a href="/employees">
+          <Users class="icon" />
+          <span class="label">Employees</span>
         </a>
       </li>
 
@@ -55,8 +65,7 @@ const token = localStorage.getItem("user-token")
         </a>
       </li>
 
-      
-      <li v-if="token">
+      <li v-if="token && role === 'organization'">
         <a href="/add-employee">
           <UserPlus class="icon" />
           <span class="label">Add Employee</span>
@@ -64,21 +73,7 @@ const token = localStorage.getItem("user-token")
       </li>
 
       <li v-if="token">
-        <a href="/add-work-exemption">
-          <PlusCircle class="icon" />
-          <span class="label">Add Exemption</span>
-        </a>
-      </li>
-
-      <li v-if="token">
-        <a href="/organization-requests">
-          <Mail class="icon" />
-          <span class="label">Requests</span>
-        </a>
-      </li>
-
-      <li v-if="token">
-        <a href="#" @click.prevent="logout">
+        <a href="#" @click.prevent="logOut">
           <LogOut class="icon" />
           <span class="label">Logout</span>
         </a>

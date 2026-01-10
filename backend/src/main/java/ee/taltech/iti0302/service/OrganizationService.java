@@ -4,6 +4,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import ee.taltech.iti0302.config.AuthenticationCheck;
 import ee.taltech.iti0302.config.LoginResponse;
 import ee.taltech.iti0302.controller.organization.CreateOrganizationRequest;
 import ee.taltech.iti0302.controller.organization.OrganizationLoginRequest;
@@ -30,6 +31,7 @@ public class OrganizationService {
     private final OrganizationRepository organizationRepository;
     private final OrganizationMapper organizationMapper;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationCheck authenticationCheck;
     private final SecretKey key;
     private static final String ENTITYNOTFOUNDEXCEPTION = "Organization not found";
 
@@ -60,6 +62,7 @@ public class OrganizationService {
     }
 
     public void deleteOrganization(Integer id) {
+        authenticationCheck.checkAuthenticationForOrganizationEndpoints(id);
         Organization organization = organizationRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
 
@@ -67,6 +70,7 @@ public class OrganizationService {
     }
 
     public void updateOrganization(Integer id, OrganizationResponseDto updates) {
+        authenticationCheck.checkAuthenticationForOrganizationEndpoints(id);
         Organization organization = organizationRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         organizationMapper.updateEntityFromDto(updates, organization);
@@ -101,8 +105,7 @@ public class OrganizationService {
 
     public OrganizationResponseDto getOrganizationByName(String name) {
         Organization organization = organizationRepository.findByName(name)
-                .orElseThrow(() -> new EntityExistsException("Organization not found: " + name));
+                .orElseThrow(() -> new EntityExistsException(ENTITYNOTFOUNDEXCEPTION));
         return organizationMapper.mapToDto(organization);
     }
-    
 }

@@ -2,6 +2,7 @@ package ee.taltech.iti0302.service;
 
 import java.util.List;
 
+import ee.taltech.iti0302.config.AuthenticationCheck;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -17,15 +18,18 @@ public class WorkExemptionService {
 
     private final WorkExemptionRepository workExemptionRepository;
     private final WorkExemptionMapper workExemptionMapper;
+    private final AuthenticationCheck authenticationCheck;
     private static final String ENTITYNOTFOUNDEXCEPTION = "Work exemption not found";
 
     public List<WorkExemptionResponseDto> getEmployeeWorkExemptions(Integer id) {
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(id);
         List<WorkExemption> workExemptions = workExemptionRepository.findByEmployeeId(id);
 
         return workExemptionMapper.mapToDto(workExemptions);
     }
 
     public boolean postWorkExemption(WorkExemptionResponseDto request) {
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(request.getEmployeeId());
         WorkExemption workExemption = workExemptionMapper.toEntity(request);
         workExemptionRepository.save(workExemption);
 
@@ -35,6 +39,7 @@ public class WorkExemptionService {
     public void deleteWorkExemption(Integer id) {
         WorkExemption workExemption = workExemptionRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(workExemption.getEmployeeId());
         workExemptionRepository.delete(workExemption);
     }
 
@@ -42,6 +47,7 @@ public class WorkExemptionService {
         WorkExemption workExemption = workExemptionRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
 
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(workExemption.getEmployeeId());
         workExemptionMapper.updateEntityFromDto(updates, workExemption);
         workExemptionRepository.save(workExemption);
     }

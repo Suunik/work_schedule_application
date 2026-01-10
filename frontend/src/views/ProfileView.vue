@@ -1,15 +1,14 @@
 <script setup>
 import ProfileForm from '../components/profile/ProfileForm.vue';
-import { jwtDecode } from "jwt-decode";
 import router from "@/router/index.js";
+import { getRole, getToken } from "@/services/auth.js";
 
-const token = localStorage.getItem("user-token");
+const token = getToken()
 if (!token) {
   router.push("/login");
 }
 
-const decoded = jwtDecode(token);
-const role = decoded["role"];
+const role = getRole()
 
 const orgFields = [
   { key: "name", label: "Organization Name", type: "text" },

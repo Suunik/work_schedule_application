@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import apiClient from "@/services/api";
-import { jwtDecode } from "jwt-decode";
+import { getDecodedToken, getToken, logOut } from "@/services/auth.js";
 
 // Destructure props for easier access
 const props = defineProps({
@@ -17,12 +17,12 @@ const original = ref({});
 const loading = ref(true);
 const message = ref('');
 
-const token = localStorage.getItem("user-token");
+const token = getToken()
 if (!token) {
   globalThis.location.href = "/login";
 }
 
-const decoded = jwtDecode(token);
+const decoded = getDecodedToken()
 const id = decoded[idField];
 
 fields.forEach(f => {
@@ -56,12 +56,6 @@ const updateProfile = async () => {
 const resetForm = () => {
   form.value = { ...original.value };
   message.value = '';
-};
-
-const logOut = () => {
-  localStorage.removeItem("user-token");
-  sessionStorage.clear();
-  globalThis.location.href = "/login";
 };
 
 onMounted(fetchProfile);
