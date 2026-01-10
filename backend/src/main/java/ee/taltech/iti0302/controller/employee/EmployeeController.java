@@ -76,6 +76,14 @@ public class EmployeeController {
         employeeService.updateEmployee(id, employee);
     }
 
+    @ApiResponse(responseCode = "204", description = "Organization ID updated successfully")
+    @PatchMapping("/{id}/organization-id")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void updateEmployeeOrganizationId(@PathVariable("id") Integer id,
+                                             @RequestBody EmployeeOrganizationIdUpdateDto employee) {
+        employeeService.updateEmployeeOrganizationId(id, employee);
+    }
+
     @Operation(
     summary = "Get logged in employees data.",
     description = "Return the logged in employees data."

@@ -1,10 +1,8 @@
 package ee.taltech.iti0302.service;
 
 import ee.taltech.iti0302.config.AuthenticationCheck;
-import ee.taltech.iti0302.controller.employee.CreateEmployeeRequest;
-import ee.taltech.iti0302.controller.employee.EmployeeLoginRequest;
+import ee.taltech.iti0302.controller.employee.*;
 import ee.taltech.iti0302.config.LoginResponse;
-import ee.taltech.iti0302.controller.employee.EmployeeUpdateDto;
 import io.jsonwebtoken.Jwts;
 import jakarta.persistence.EntityNotFoundException;
 
@@ -13,7 +11,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import ee.taltech.iti0302.controller.employee.EmployeeResponseDto;
 import ee.taltech.iti0302.exception.EntityExistsException;
 import ee.taltech.iti0302.exception.WrongLoginCredentialsException;
 import ee.taltech.iti0302.mapper.EmployeeMapper;
@@ -73,6 +70,17 @@ public class EmployeeService {
         if (updates.getPassword() != null && !updates.getPassword().isBlank()) {
             employee.setPassword(passwordEncoder.encode(updates.getPassword()));
         }
+
+        employeeRepository.save(employee);
+    }
+
+    public void updateEmployeeOrganizationId(Integer id, EmployeeOrganizationIdUpdateDto updates) {
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(id);
+
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
+
+        employeeMapper.updateEntityFromDto(updates, employee);
 
         employeeRepository.save(employee);
     }

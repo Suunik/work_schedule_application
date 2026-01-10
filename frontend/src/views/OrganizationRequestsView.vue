@@ -45,14 +45,7 @@ const updateRequestStatus = async (requestId, newStatus, organizationId) => {
     await apiClient.patch(`/employee-organization-request/status`, dto);
 
     if (newStatus === "active") { // update the employee data
-      const employeeResponse = await apiClient.get("/employees/me");
-      
-      const updatedEmployee = {
-        ...employeeResponse.data,
-        organizationId
-      };
-
-      await apiClient.patch(`/employees/${employeeResponse.data.id}`, updatedEmployee);
+      await apiClient.patch(`/employees/${employeeId}/organization-id`, { organizationId: organizationId });
     }
 
   } catch (error) {

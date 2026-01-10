@@ -1,6 +1,7 @@
 package ee.taltech.iti0302.mapper;
 
 import ee.taltech.iti0302.controller.employee.CreateEmployeeRequest;
+import ee.taltech.iti0302.controller.employee.EmployeeOrganizationIdUpdateDto;
 import ee.taltech.iti0302.controller.employee.EmployeeUpdateDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -26,4 +27,6 @@ public interface EmployeeMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "password", ignore = true)
     void updateEntityFromDto(EmployeeUpdateDto dto, @MappingTarget Employee entity);
+
+    void updateEntityFromDto(EmployeeOrganizationIdUpdateDto dto, @MappingTarget Employee entity);
 }
