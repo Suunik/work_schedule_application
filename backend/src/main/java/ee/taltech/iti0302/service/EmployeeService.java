@@ -4,6 +4,7 @@ import ee.taltech.iti0302.config.AuthenticationCheck;
 import ee.taltech.iti0302.controller.employee.CreateEmployeeRequest;
 import ee.taltech.iti0302.controller.employee.EmployeeLoginRequest;
 import ee.taltech.iti0302.config.LoginResponse;
+import ee.taltech.iti0302.controller.employee.EmployeeUpdateDto;
 import io.jsonwebtoken.Jwts;
 import jakarta.persistence.EntityNotFoundException;
 
@@ -63,18 +64,16 @@ public class EmployeeService {
         return employeeMapper.mapToDto(employeeRepository.findAll(spec));
     }
 
-    public void updateEmployee(Integer id, EmployeeResponseDto updates) {
+    public void updateEmployee(Integer id, EmployeeUpdateDto updates) {
         authenticationCheck.checkAuthenticationForEmployeeEndpoints(id);
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
 
+        employeeMapper.updateEntityFromDto(updates, employee);
         if (updates.getPassword() != null && !updates.getPassword().isBlank()) {
-            updates.setPassword(passwordEncoder.encode(updates.getPassword()));
-        } else {
-            updates.setPassword(employee.getPassword());
+            employee.setPassword(passwordEncoder.encode(updates.getPassword()));
         }
 
-        employeeMapper.updateEntityFromDto(updates, employee);
         employeeRepository.save(employee);
     }
 

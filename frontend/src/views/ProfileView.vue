@@ -19,7 +19,7 @@ const orgFields = [
 const empFields = [
   { key: "name", label: "Name", type: "text" },
   { key: "username", label: "Username", type: "text" },
-  { key: "organizationId", label: "Organization ID", type: "text" },
+  { key: "organizationId", label: "Organization ID", type: "text", disabled: true },
   { key: "password", label: "Password", type: "password" },
 ];
 </script>

@@ -10,6 +10,7 @@ const props = defineProps({
 const loginUsername = ref("")
 const loginName = ref("")
 const loginPassword = ref("")
+const showPassword = ref(false)
 const loginMessage = ref("")
 
 const endpoints = {
@@ -48,8 +49,12 @@ const login = async () => {
       <template v-else>
         <input type="text" v-model="loginName" placeholder="Organization name" required />
       </template>
-
-      <input type="password" v-model="loginPassword" placeholder="Password" required />
+      <div class="password-field">
+        <input :type="showPassword ? 'text' : 'password'" v-model="loginPassword" placeholder="Password" required />
+        <button type="button" @click="showPassword = !showPassword">
+          {{ showPassword ? "Hide" : "Show"}}
+        </button>
+      </div>
 
       <button type="submit">Login</button>
 
@@ -107,5 +112,15 @@ const login = async () => {
   text-align: center;
   color: var(--color-primary);
   font-weight: bold;
+}
+
+.password-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.password-field button {
+  margin-top: -0.4rem;
 }
 </style>

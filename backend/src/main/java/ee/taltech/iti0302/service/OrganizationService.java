@@ -8,6 +8,7 @@ import ee.taltech.iti0302.config.AuthenticationCheck;
 import ee.taltech.iti0302.config.LoginResponse;
 import ee.taltech.iti0302.controller.organization.CreateOrganizationRequest;
 import ee.taltech.iti0302.controller.organization.OrganizationLoginRequest;
+import ee.taltech.iti0302.controller.organization.OrganizationUpdateDto;
 import io.jsonwebtoken.Jwts;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -69,11 +70,15 @@ public class OrganizationService {
         organizationRepository.delete(organization);
     }
 
-    public void updateOrganization(Integer id, OrganizationResponseDto updates) {
+    public void updateOrganization(Integer id, OrganizationUpdateDto updates) {
         authenticationCheck.checkAuthenticationForOrganizationEndpoints(id);
         Organization organization = organizationRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         organizationMapper.updateEntityFromDto(updates, organization);
+
+        if (updates.getPassword() != null && !updates.getPassword().isBlank()) {
+            organization.setPassword(passwordEncoder.encode(updates.getPassword()));
+        }
 
         organizationRepository.save(organization);
     }
@@ -101,11 +106,5 @@ public class OrganizationService {
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
                 .signWith(key)
                 .compact();
-    }
-
-    public OrganizationResponseDto getOrganizationByName(String name) {
-        Organization organization = organizationRepository.findByName(name)
-                .orElseThrow(() -> new EntityExistsException(ENTITYNOTFOUNDEXCEPTION));
-        return organizationMapper.mapToDto(organization);
     }
 }

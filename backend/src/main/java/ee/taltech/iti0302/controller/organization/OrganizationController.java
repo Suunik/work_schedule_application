@@ -3,9 +3,9 @@ package ee.taltech.iti0302.controller.organization;
 import java.util.List;
 
 import ee.taltech.iti0302.config.LoginResponse;
+import ee.taltech.iti0302.config.SecurityUtils;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -79,7 +79,7 @@ public class OrganizationController {
     @ApiResponse(responseCode = "204", description = "Organization updated successfully")
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void updateOrganization(@PathVariable("id") Integer id, @RequestBody OrganizationResponseDto organization) {
+    public void updateOrganization(@PathVariable("id") Integer id, @Valid @RequestBody OrganizationUpdateDto organization) {
         organizationService.updateOrganization(id, organization);
     }
 
@@ -97,8 +97,8 @@ public class OrganizationController {
     description = "Return the logged in organization data."
     )
     @GetMapping("/me")
-    public OrganizationResponseDto getCurrentOrganization(Authentication authentication) {
-        String name = authentication.getName();
-        return organizationService.getOrganizationByName(name);
+    public OrganizationResponseDto getCurrentOrganization() {
+        Integer id = SecurityUtils.getOrganizationId();
+        return organizationService.getOrganization(id);
     }
 }
