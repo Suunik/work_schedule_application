@@ -86,8 +86,8 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.FORBIDDEN);
     }
 
-    @ExceptionHandler(ShiftTimeException.class)
-    public ResponseEntity<ErrorResponse> handleShiftTimeException(ShiftTimeException ex) {
+    @ExceptionHandler(TimeException.class)
+    public ResponseEntity<ErrorResponse> handleShiftTimeException(TimeException ex) {
         int status = HttpStatus.CONFLICT.value();
         String message = ex.getMessage();
 

@@ -18,27 +18,33 @@ const props = defineProps({
       <tbody>
         <tr v-for="row in rows" :key="row.id">
           <td v-for="col in columns" :key="col.key">
+
             <!-- Link -->
             <span v-if="col.link">
-              <router-link
-                :to="col.link(row)"
-                class="link">
+              <router-link :to="col.link(row)" class="link">
                 {{ col.linkLabel || 'View' }}
               </router-link>
             </span>
 
             <!-- Action -->
             <span v-else-if="col.action">
-              <button
-                class="link"
-                @click="col.action(row)">
+              <button class="link" @click="col.action(row)">
                 {{ col.actionLabel || 'Action' }}
               </button>
             </span>
-            <!-- special datetime formating -->
+
+            <!-- Custom button (delete, etc.) -->
+            <span v-else-if="col.button">
+              <button class="danger" @click="col.button(row)">
+                {{ col.buttonLabel || 'Button' }}
+              </button>
+            </span>
+
+            <!-- Formatting -->
             <span v-else-if="col.format">
               {{ col.format(row[col.key]) }}
             </span>
+
             <span v-else>
               {{ row[col.key] }}
             </span>
@@ -104,5 +110,30 @@ button.link {
 button.link:hover {
   color: var(--color-primary-dark);
   text-decoration: underline;
+}
+
+button.danger {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+
+  color: var(--color-primary); 
+  transition: color 0.2s ease;
+}
+
+button.danger:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+button.danger:focus {
+  outline: none;
+  text-decoration: underline;
+}
+
+.table tr:hover button.danger {
+  color: #ff5c5c;
 }
 </style>

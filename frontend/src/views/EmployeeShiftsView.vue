@@ -17,6 +17,18 @@ const shifts = ref([])
 const loading = ref(true)
 const message = ref('')
 
+const deleteShift = async (shift) => {
+  if (!confirm('Delete this shift?')) return
+
+  try {
+    await apiClient.delete(`/shifts/${shift.id}`)
+    shifts.value = shifts.value.filter(s => s.id !== shift.id)
+  } catch (err) {
+    console.error(err)
+    message.value = 'Failed to delete shift'
+  }
+}
+
 const fetchData = async () => {
   try {
     const [employeeRes, shiftsRes] = await Promise.all([
@@ -41,6 +53,12 @@ const shiftColumns = [
   { key: 'scheduleId', label: 'Schedule' },
   { key: 'startTime', label: 'Start Time', format: formatDateTime },
   { key: 'endTime', label: 'End Time', format: formatDateTime },
+  {
+    key: 'delete',
+    label: 'Actions',
+    button: deleteShift,
+    buttonLabel: 'Delete'
+  }
 ]
 </script>
 

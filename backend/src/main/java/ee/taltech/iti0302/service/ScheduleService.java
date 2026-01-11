@@ -1,5 +1,6 @@
 package ee.taltech.iti0302.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import ee.taltech.iti0302.config.AuthenticationCheck;
@@ -7,6 +8,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 import ee.taltech.iti0302.controller.schedule.ScheduleResponseDto;
+import ee.taltech.iti0302.exception.TimeException;
 import ee.taltech.iti0302.mapper.ScheduleMapper;
 import ee.taltech.iti0302.repository.schedule.Schedule;
 import ee.taltech.iti0302.repository.schedule.ScheduleRepository;
@@ -29,6 +31,14 @@ public class ScheduleService {
 
     public boolean postSchedule(ScheduleResponseDto request) {
         authenticationCheck.checkAuthenticationForOrganizationEndpoints(request.getOrganizationId());
+        
+        LocalDateTime scheduleStart = request.getStartTime();
+        LocalDateTime scheduleEnd = request.getEndTime();
+
+        if (!scheduleEnd.isAfter(scheduleStart)) {
+            throw new TimeException("Schedule end time must be after start time");
+        }
+
         scheduleRepository.save(scheduleMapper.toEntity(request));
         return true;
     }
