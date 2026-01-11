@@ -11,7 +11,7 @@ export function getDecodedToken() {
 export function getRole() {
   const token = getToken();
   if (!token) return null;
-
+    
   return jwtDecode(token)["role"];
 }
 

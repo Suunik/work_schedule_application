@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import auth, {requireOrganization, getRole} from "@/services/auth";
+
 import MainView from '@/views/HomeView.vue';
 import EmployeesView from '@/views/EmployeesView.vue'
 import EmployeeShiftsView from '@/views/EmployeeShiftsView.vue';
@@ -8,13 +10,12 @@ import AddEmployeeView from '@/views/AddEmployeeView.vue';
 import OrganizationRequestsView from '@/views/OrganizationRequestsView.vue';
 import AddWorkExemptionView from '@/views/AddWorkExemptionView.vue';
 import WorkExemptionsView from '@/views/WorkExemptionsView.vue';
-
-import auth, {requireOrganization} from "@/services/auth";
 import CalendarView from "@/views/CalendarView.vue";
 import AddShiftView from '@/views/AddShiftView.vue';
 import AddScheduleView from '@/views/AddScheduleView.vue';
 import SchedulesView from '@/views/SchedulesView.vue';
 import UpdateScheduleView from '@/views/UpdateScheduleView.vue';
+import SchedulesPanelView from '@/views/SchedulesPanelView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -37,9 +38,10 @@ const router = createRouter({
       component: AuthView
     },
     {
-      path: '/calendar',
+      path: '/calendar/:scheduleId?',
       name: 'calendar',
-      component: CalendarView
+      component: CalendarView,
+      props: true
     },
     {
       path: '/profile',
@@ -96,15 +98,32 @@ const router = createRouter({
       name: 'work-exemptions',
       component: WorkExemptionsView,
     },
+    {
+      path: '/schedule-panels',
+      name: 'schedule-panels',
+      component: SchedulesPanelView,
+      beforeEnter: requireOrganization
+    },
   ],
 });
 
 router.beforeEach((to, from, next) => {
-  if (to.meta.requiresAuth && !auth.isLoggedIn()) {
-    next('/login');
-  } else {
-    next();
+  const role = getRole();
+
+  // Redirect '/' depending on role
+  if (to.path === '/') {
+    if (role === "employee") return next("/calendar");
+    if (role === "organization") return next("/schedule-panels");
+
+    return next("/login");
   }
+
+  if (to.meta.requiresAuth && !auth.isLoggedIn()) {
+    return next('/login');
+  }
+
+  // Default: allow navigation
+  next();
 });
 
 export default router;

@@ -11,6 +11,7 @@ import ee.taltech.iti0302.repository.shift.Shift;
 import ee.taltech.iti0302.repository.shift.ShiftRepository;
 import jakarta.persistence.EntityNotFoundException;
 import ee.taltech.iti0302.repository.shift.ShiftSpecifications;
+import io.jsonwebtoken.lang.Collections;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.jpa.domain.Specification;
@@ -36,7 +37,13 @@ public class ShiftService {
 
     public List<ShiftResponseDto> getShiftsByScheduleId(Integer scheduleId) {
         List<Shift> shifts = shiftRepository.findByScheduleId(scheduleId);
-        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(shifts.getFirst().getEmployeeId());
+
+        if (shifts.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(shifts.get(0).getEmployeeId());
+
         return shiftMapper.mapToDto(shifts);
     }
 
