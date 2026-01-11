@@ -1,11 +1,10 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import apiClient from '@/services/api'
-import { getDecodedToken } from '@/services/auth.js'
+import { getOrganizationId } from '@/services/auth.js'
 import "@/assets/formGroup.css"
 
-const decoded = getDecodedToken()
-const organizationId = decoded.organizationId
+const organizationId = getOrganizationId()
 
 const form = ref({
   employeeId: '',
@@ -92,6 +91,7 @@ const submitForm = async () => {
         <label for="end-time">End time</label>
         <input type="datetime-local" v-model="form.endTime" required />
       </div>
+
 
       <div class="form-actions">
         <button type="submit">Save</button>
