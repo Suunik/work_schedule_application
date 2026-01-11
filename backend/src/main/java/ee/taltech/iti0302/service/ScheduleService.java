@@ -12,16 +12,27 @@ import ee.taltech.iti0302.exception.TimeException;
 import ee.taltech.iti0302.mapper.ScheduleMapper;
 import ee.taltech.iti0302.repository.schedule.Schedule;
 import ee.taltech.iti0302.repository.schedule.ScheduleRepository;
+import ee.taltech.iti0302.repository.shift.ShiftRepository;
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 public class ScheduleService {
     private final ScheduleRepository scheduleRepository;
+    private final ShiftRepository shiftRepository;
     private final ScheduleMapper scheduleMapper;
     private final AuthenticationCheck authenticationCheck;
     private static final String ENTITYNOTFOUNDEXCEPTION = "Schedule not found";
     
+    public ScheduleResponseDto getSchedule(Integer id) {
+        Schedule schedule = scheduleRepository.findById(id)
+            .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
+
+        authenticationCheck.checkAuthenticationForOrganizationEndpoints(schedule.getOrganizationId());
+
+        return scheduleMapper.mapToDto(schedule);
+    }
+
     public List<ScheduleResponseDto> getSchedulesFromOrganization(Integer organizationId) {
         authenticationCheck.checkAuthenticationForOrganizationEndpoints(organizationId);
         List<Schedule> schedules = scheduleRepository.findByOrganizationId(organizationId);
@@ -47,6 +58,9 @@ public class ScheduleService {
         Schedule schedule = scheduleRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(ENTITYNOTFOUNDEXCEPTION));
         authenticationCheck.checkAuthenticationForOrganizationEndpoints(schedule.getOrganizationId());
+
+        shiftRepository.deleteByScheduleId(id); // delete all shifts in the schedule aswell
+
         scheduleRepository.delete(schedule);
     }
 
