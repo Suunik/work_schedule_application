@@ -1,11 +1,10 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import apiClient from '@/services/api'
-import { getDecodedToken } from '@/services/auth.js'
+import { getOrganizationId } from '@/services/auth.js'
 import "@/assets/formGroup.css"
 
-const decoded = getDecodedToken()
-const organizationId = decoded.organizationId
+const organizationId = getOrganizationId()
 
 const form = ref({
   employeeId: '',
@@ -61,8 +60,12 @@ const submitForm = async () => {
 
       <!-- Employee -->
       <div class="form-group">
-        <label>Employee</label>
-        <select v-model="form.employeeId" required>
+        <label for="employee">Employee</label>
+        <select
+            id="employee"
+            v-model="form.employeeId"
+            required
+        >
           <option disabled value="">Select employee</option>
           <option v-for="e in employees" :key="e.id" :value="e.id">
             {{ e.name }}
@@ -72,8 +75,12 @@ const submitForm = async () => {
 
       <!-- Schedule -->
       <div class="form-group">
-        <label>Schedule</label>
-        <select v-model="form.scheduleId" required>
+        <label for="schedule">Schedule</label>
+        <select
+            id="schedule"
+            v-model="form.scheduleId"
+            required
+        >
           <option disabled value="">Select schedule</option>
           <option v-for="s in schedules" :key="s.id" :value="s.id">
             {{ s.name }}
@@ -83,15 +90,26 @@ const submitForm = async () => {
 
       <!-- Start -->
       <div class="form-group">
-        <label>Start time</label>
-        <input type="datetime-local" v-model="form.startTime" required />
+        <label for="startTime">Start time</label>
+        <input
+            id="startTime"
+            type="datetime-local"
+            v-model="form.startTime"
+            required
+        />
       </div>
 
       <!-- End -->
       <div class="form-group">
-        <label>End time</label>
-        <input type="datetime-local" v-model="form.endTime" required />
+        <label for="endTime">End time</label>
+        <input
+            id="endTime"
+            type="datetime-local"
+            v-model="form.endTime"
+            required
+        />
       </div>
+
 
       <div class="form-actions">
         <button type="submit">Save</button>
