@@ -1,11 +1,10 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import apiClient from '@/services/api'
-import { getDecodedToken } from '@/services/auth.js'
 import "@/assets/formGroup.css"
+import { getOrganizationId } from '@/services/auth'
 
-const decoded = getDecodedToken()
-const organizationId = decoded.organizationId
+const organizationId = getOrganizationId()
 
 const form = ref({
   name: '',
@@ -62,7 +61,7 @@ const submitForm = async () => {
 
       <!-- Schedule name -->
       <div class="form-group">
-        <label>Schedule name</label>
+        <label for="schedule-name">Schedule name</label>
         <input
           type="text"
           v-model="form.name"
@@ -73,7 +72,7 @@ const submitForm = async () => {
 
       <!-- Optional: reuse existing name -->
       <div class="form-group" v-if="schedules.length">
-        <label>Previously used names</label>
+        <label for="previously-used-names">Previously used names</label>
         <select @change="form.name = $event.target.value">
           <option disabled selected value="">Select name</option>
             <option
@@ -88,13 +87,13 @@ const submitForm = async () => {
 
       <!-- Start time -->
       <div class="form-group">
-        <label>Start time</label>
+        <label for="start-time">Start time</label>
         <input type="datetime-local" v-model="form.startTime" required />
       </div>
 
       <!-- End time -->
       <div class="form-group">
-        <label>End time</label>
+        <label for="end-time">End time</label>
         <input type="datetime-local" v-model="form.endTime" required />
       </div>
 
