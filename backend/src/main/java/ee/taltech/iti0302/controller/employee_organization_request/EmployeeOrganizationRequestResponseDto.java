@@ -1,9 +1,11 @@
 package ee.taltech.iti0302.controller.employee_organization_request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Builder;
 import lombok.Data;
 
 @Data
+@Builder
 @Schema(description = "Data Transfer Object for Organizations request for employee information")
 public class EmployeeOrganizationRequestResponseDto {
     @Schema(description = "Id of request", example = "1")
