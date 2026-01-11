@@ -2,14 +2,21 @@ package ee.taltech.iti0302.service;
 
 import ee.taltech.iti0302.config.AuthenticationCheck;
 import ee.taltech.iti0302.controller.shift.ShiftResponseDto;
+import ee.taltech.iti0302.exception.EntityExistsException;
+import ee.taltech.iti0302.exception.ShiftTimeException;
 import ee.taltech.iti0302.mapper.ShiftMapper;
+import ee.taltech.iti0302.repository.schedule.Schedule;
+import ee.taltech.iti0302.repository.schedule.ScheduleRepository;
 import ee.taltech.iti0302.repository.shift.Shift;
 import ee.taltech.iti0302.repository.shift.ShiftRepository;
 import jakarta.persistence.EntityNotFoundException;
 import ee.taltech.iti0302.repository.shift.ShiftSpecifications;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -17,6 +24,7 @@ import java.util.List;
 public class ShiftService {
     private final ShiftRepository shiftRepository;
     private final ShiftMapper shiftMapper;
+    private final ScheduleRepository scheduleRepository;
     private final AuthenticationCheck authenticationCheck;
     private static final String ENTITYNOTFOUNDEXCEPTION = "Shift not found";
 
@@ -34,6 +42,33 @@ public class ShiftService {
 
     public boolean postShift(ShiftResponseDto shiftResponseDto) {
         authenticationCheck.checkAuthenticationForEmployeeAndOrganizationEndpoints(shiftResponseDto.getEmployeeId());
+
+        Schedule schedule = scheduleRepository.findById(shiftResponseDto.getScheduleId())
+        .orElseThrow(() -> new EntityExistsException("Schedule not found"));
+
+        LocalDateTime shiftStart = shiftResponseDto.getStartTime();
+        LocalDateTime shiftEnd = shiftResponseDto.getEndTime();
+        LocalDateTime scheduleStart = schedule.getStartTime();
+        LocalDateTime scheduleEnd = schedule.getEndTime();
+
+        if (shiftStart.isBefore(scheduleStart) || shiftEnd.isAfter(scheduleEnd)) {
+            throw new ShiftTimeException("Shift time must be within the schedule's time range");
+        }
+
+        if (!shiftEnd.isAfter(shiftStart)) {
+            throw new ShiftTimeException("Shift end time must be after start time");
+        }
+
+        Specification<Shift> spec = ShiftSpecifications.hasEmployeeId(shiftResponseDto.getEmployeeId())
+            .and(ShiftSpecifications.overlaps(shiftStart, shiftEnd));
+
+
+        boolean overlapExists = shiftRepository.count(spec) > 0;
+
+        if (overlapExists) {
+            throw new ShiftTimeException("Employee already has a shift during this time");
+        }
+
         shiftRepository.save(shiftMapper.toEntity(shiftResponseDto));
         return true;
     }
