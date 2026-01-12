@@ -4,6 +4,7 @@ import java.util.List;
 
 import ee.taltech.iti0302.config.LoginResponse;
 import ee.taltech.iti0302.config.SecurityUtils;
+import ee.taltech.iti0302.controller.schedule.ScheduleResponseDto;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import ee.taltech.iti0302.service.OrganizationService;
+import ee.taltech.iti0302.service.ScheduleService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -31,6 +33,7 @@ import lombok.extern.slf4j.Slf4j;
 public class OrganizationController {
 
     private final OrganizationService organizationService;
+    private final ScheduleService scheduleService;
 
     @Operation(
     summary = "Get an organization with the ID from the system.",
@@ -48,6 +51,15 @@ public class OrganizationController {
     @GetMapping
     public List<OrganizationResponseDto> getOrganizations() {
         return organizationService.getOrganizations();
+    }
+
+    @Operation(
+    summary = "Get a list of schedule with the organization ID from the system.",
+    description = "Returns a list of schedules with the given organization ID if any exist."
+    )
+    @GetMapping("/{id}/schedules")
+    public List<ScheduleResponseDto> getSchedulesFromOrganization(@PathVariable("id") Integer organizationId) {
+        return scheduleService.getSchedulesFromOrganization(organizationId);
     }
 
     @Operation(

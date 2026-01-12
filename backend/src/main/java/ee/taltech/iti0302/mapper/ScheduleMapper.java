@@ -18,6 +18,7 @@ nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface ScheduleMapper {
     Schedule toEntity(ScheduleResponseDto schedule);
     List<ScheduleResponseDto> mapToDto(List<Schedule> schedules);
+    ScheduleResponseDto mapToDto(Schedule schedule);
 
     @Mapping(target = "id", ignore = true)
     void updateEntityFromDto(ScheduleResponseDto dto, @MappingTarget Schedule entity);

@@ -1,7 +1,5 @@
 package ee.taltech.iti0302.controller.schedule;
 
-import java.util.List;
-
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 
@@ -25,11 +23,10 @@ public class ScheduleController {
     description = "Returns the schedule with the given ID if it exists."
     )
     @GetMapping("/{id}")
-    public List<ScheduleResponseDto> getSchedulesFromOrganization(@PathVariable("id") Integer organizationId) {
-        return scheduleService.getSchedulesFromOrganization(organizationId);
+    public ScheduleResponseDto getSchedule(@PathVariable("id") Integer id) {
+        return scheduleService.getSchedule(id);
     }
 
-    
     @Operation(
     summary = "Add a new schedule into the system.",
     description = "Schedule is added into the system."
