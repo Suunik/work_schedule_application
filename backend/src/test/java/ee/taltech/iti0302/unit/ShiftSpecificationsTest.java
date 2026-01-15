@@ -1,4 +1,4 @@
-package ee.taltech.iti0302;
+package ee.taltech.iti0302.unit;
 import ee.taltech.iti0302.repository.shift.Shift;
 import ee.taltech.iti0302.repository.shift.ShiftSpecifications;
 import jakarta.persistence.criteria.CriteriaBuilder;

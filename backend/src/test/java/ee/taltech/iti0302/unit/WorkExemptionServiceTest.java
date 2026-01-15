@@ -1,4 +1,4 @@
-package ee.taltech.iti0302;
+package ee.taltech.iti0302.unit;
 
 import ee.taltech.iti0302.config.AuthenticationCheck;
 import ee.taltech.iti0302.controller.work_exemption.WorkExemptionResponseDto;
