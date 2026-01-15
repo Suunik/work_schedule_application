@@ -20,8 +20,12 @@ const fetchSchedules = async () => {
 
     const now = new Date()
 
-    schedules.value = res.data
-      .filter(schedule => new Date(schedule.startTime) >= now)
+    schedules.value = res.data.filter(schedule => {
+      const start = new Date(schedule.startTime)
+      const end = new Date(schedule.endTime)
+
+      return start >= now || (start <= now && now <= end)
+    })
       .sort((a, b) => new Date(a.startTime) - new Date(b.startTime))
 
   } catch (err) {
