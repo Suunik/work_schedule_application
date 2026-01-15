@@ -20,6 +20,13 @@ const form = ref({
 })
 const employees = ref([])
 
+const props = defineProps({
+  scheduleId: {
+    type: [Number, String],
+    required: false
+  }
+})
+
 onMounted(async () => {
   if (isOrganizationView) {
     const res = await apiClient.get("/employees", {
@@ -42,17 +49,20 @@ async function loadEvents(info, success, failure) {
     let ids;
 
     if (isOrganizationView) {
-      ids = form.value.employeeId ? [form.value.employeeId] : employees.value.map(e => e.id)
+      ids = form.value.employeeId 
+        ? [form.value.employeeId] 
+        : employees.value.map(e => e.id)
     } else {
       ids = [employeeId]
     }
 
-    const events = await fetchCalendarEvents(ids, employeesMap);
+    const events = await fetchCalendarEvents(ids, employeesMap, props.scheduleId);
     success(events);
   } catch (e) {
     failure(e);
   }
 }
+
 
 const calendarOptions = {
   plugins: [timeGridPlugin, dayGridPlugin],

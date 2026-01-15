@@ -22,7 +22,7 @@ onMounted(async () => {
     const empRes = await apiClient.get(`/employees?organizationId=${organizationId}`)
     employees.value = empRes.data
 
-    const schRes = await apiClient.get(`/schedules/${organizationId}`)
+    const schRes = await apiClient.get(`/organizations/${organizationId}/schedules`)
     schedules.value = schRes.data
   } catch (err) {
     console.error(err)
@@ -61,11 +61,7 @@ const submitForm = async () => {
       <!-- Employee -->
       <div class="form-group">
         <label for="employee">Employee</label>
-        <select
-            id="employee"
-            v-model="form.employeeId"
-            required
-        >
+        <select v-model="form.employeeId" required>
           <option disabled value="">Select employee</option>
           <option v-for="e in employees" :key="e.id" :value="e.id">
             {{ e.name }}
@@ -76,11 +72,7 @@ const submitForm = async () => {
       <!-- Schedule -->
       <div class="form-group">
         <label for="schedule">Schedule</label>
-        <select
-            id="schedule"
-            v-model="form.scheduleId"
-            required
-        >
+        <select v-model="form.scheduleId" required>
           <option disabled value="">Select schedule</option>
           <option v-for="s in schedules" :key="s.id" :value="s.id">
             {{ s.name }}
@@ -90,24 +82,14 @@ const submitForm = async () => {
 
       <!-- Start -->
       <div class="form-group">
-        <label for="startTime">Start time</label>
-        <input
-            id="startTime"
-            type="datetime-local"
-            v-model="form.startTime"
-            required
-        />
+        <label for="start-time">Start time</label>
+        <input type="datetime-local" v-model="form.startTime" required />
       </div>
 
       <!-- End -->
       <div class="form-group">
-        <label for="endTime">End time</label>
-        <input
-            id="endTime"
-            type="datetime-local"
-            v-model="form.endTime"
-            required
-        />
+        <label for="end-time">End time</label>
+        <input type="datetime-local" v-model="form.endTime" required />
       </div>
 
 
