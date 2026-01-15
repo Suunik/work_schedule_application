@@ -149,6 +149,9 @@ class ScheduleServiceTest {
         // then
         verify(authenticationCheck)
                 .checkAuthenticationForOrganizationEndpoints(2);
+
+        verify(shiftRepository)
+                .deleteByScheduleId(1);
         verify(scheduleRepository).delete(schedule);
     }
 
