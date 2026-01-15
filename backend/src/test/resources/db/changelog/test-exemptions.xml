@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- ======================== -->
+    <!-- Test Work Exemptions -->
+    <!-- ======================== -->
+
+    <changeSet id="2026-01-15-insert-test-work-exemption-1" author="Oliver Lapp">
+        <insert tableName="work_exemption">
+            <column name="id" valueNumeric="200"/>
+            <column name="employee_id" valueNumeric="100"/>
+            <column name="start_time" valueDate="2026-01-16T09:00:00"/>
+            <column name="end_time" valueDate="2026-01-16T12:00:00"/>
+            <column name="exemption_reason" value="Doctor appointment"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

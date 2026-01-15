@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- ======================== -->
+    <!-- Test Employee Organization Requests -->
+    <!-- ======================== -->
+
+    <changeSet id="2026-01-15-insert-test-employee-org-request-1" author="Oliver Lapp">
+        <insert tableName="employee_organization_request">
+            <column name="id" valueNumeric="300"/>
+            <column name="organization_id" valueNumeric="100"/>
+            <column name="employee_id" valueNumeric="100"/>
+            <column name="status" value="pending"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="2026-01-15-insert-test-employee-org-request-2" author="Oliver Lapp">
+        <insert tableName="employee_organization_request">
+            <column name="id" valueNumeric="301"/>
+            <column name="organization_id" valueNumeric="100"/>
+            <column name="employee_id" valueNumeric="100"/>
+            <column name="status" value="approved"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="2026-01-15-insert-test-employee-org-request-3" author="Oliver Lapp">
+        <insert tableName="employee_organization_request">
+            <column name="id" valueNumeric="302"/>
+            <column name="organization_id" valueNumeric="100"/>
+            <column name="employee_id" valueNumeric="102"/>
+            <column name="status" value="rejected"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
